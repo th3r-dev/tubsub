@@ -20,10 +20,10 @@ what the reader needs. The open question is whether a short skill plus a glossar
 - kien-thai (Chakrit Wichian, MIT; owner's fork `th3r-dev/kien-thai`): seven Thai frames, the four-bucket
   ทับศัพท์ guide, a forbidden-phrase list. Its commit 473a88c already fixed ticket → `ตั๋ว` by hand.
 - humanizer (Siqi Chen, MIT): English AI-tell list, used here in a short form.
-- ocm-workbench CLAUDE.md: the three mistakes seen most often in practice: work terms forced into Thai script or
+- A client workbench CLAUDE.md: the three mistakes seen most often in practice: work terms forced into Thai script or
   Thai words, forbidden phrases, periods mid-paragraph. It also shows a project term override
   (`ผู้ประกอบอุตสาหกรรม`, never `ผู้ประกอบการ`).
-- EPRO manual WRITING.md: on-screen words verbatim, end-user register, one action per step.
+- A client manual WRITING.md: on-screen words verbatim, end-user register, one action per step.
 - Packaging follows ponytail's multi-agent layout: `.claude-plugin`, `.codex-plugin`, `.agents/plugins`,
   `gemini-extension.json`, `skills/<name>/SKILL.md`, `AGENTS.md`.
 

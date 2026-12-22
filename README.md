@@ -21,6 +21,8 @@ short, and only what the reader needs goes in.
   users, and the words to avoid.
 - `skills/tubsub/scripts/tubsub_research.py`: look up how people actually write a term in your own text or on
   web pages, learn the glossary card, and save the word you pick to `.tubsub.toon`.
+- `skills/tubsub/references/council.md` and `agents/wording-advisor.md`: a wording council of five readers for text
+  that leaves the team.
 - `skills/thai-mock-naming/`: made-up Thai people and companies that are obviously fake on sight (`ทดสอบ นามสมมุติ`),
   with a name generator and a linter for real-looking mock names. Moved here from th3-skills.
 - `skills/tubsub/scripts/tubsub_check.py`: a stdlib checker (Python 3.8+) that flags avoided words and stock

@@ -125,6 +125,14 @@ echo "เปิดตั๋วไว้แล้ว" | uv run --no-project pytho
 Fix every error. Read every warning and fix it unless the text needs it. The checker can't judge meaning, so
 read the result once as the reader would.
 
+## 7. Council for text that leaves the team
+
+Some text leaves the team: a customer notice, a release note, a manual chapter, a published translation or a
+glossary decision. For those, convene the wording council in [`references/council.md`](references/council.md). Five readers each review the draft through
+one lens. They are a Thai dev, an end user, a skimmer, a newcomer, and a fact keeper who holds it against the source. They
+review each other blind, and you apply the edits. On Claude Code each reader runs as the plugin's `wording-advisor`
+agent. Skip the council for chat and internal tickets, where the checker is enough.
+
 ## Examples
 
 **Ticket (dev).** Source: "This ticket deploys the new firewall rule. It was tested on staging and is ready to merge."
