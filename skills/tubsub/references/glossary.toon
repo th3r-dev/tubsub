@@ -121,4 +121,4 @@ terms[123]{en,dev,user,avoid,allow,note}:
   user story,user story,เรื่องที่ผู้ใช้ต้องการ,เรื่องราวผู้ใช้,,
   authentication,auth,ยืนยันตัวตน,การพิสูจน์ตัวจริง,,
   log file,log,ประวัติการใช้งาน,ท่อนซุง,,
-  owner,ชื่อคนหรือ role ที่ทีมรู้จัก (PM / ลูกค้า / ชื่อ),ชื่อคนหรือฝ่ายที่ผู้อ่านรู้จัก,เจ้าของงาน,เจ้าของงานก่อสร้าง,"the owner" in an agent's notes: name who it is
+  owner,(drop it: the comment author already shows who),(drop it: say what was decided),เจ้าของงาน,เจ้าของงานก่อสร้าง,an agent quoting "the owner": the account that posts the comment already says who

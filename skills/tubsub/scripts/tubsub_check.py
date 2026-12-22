@@ -254,6 +254,7 @@ def selftest():
         ("---\ndescription: ตั๋ว\n---\nเปิด ticket", set()),
         ("อัพเดทเวอร์ชันแล้ว", {"term"}),
         ("เคาะแล้ว (เจ้าของงาน)", {"term"}),
+        ("ผู้รับเหมาส่งงานให้เจ้าของงานก่อสร้าง", set()),
     ]
     failed = 0
     for text, expected in cases:

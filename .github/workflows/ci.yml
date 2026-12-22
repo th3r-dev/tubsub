@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: "uv run --no-project --python ${{ matrix.python }} python skills/tubsub/scripts/tubsub_check.py --selftest"
+      - run: "uv run --no-project --python ${{ matrix.python }} python skills/tubsub/scripts/tubsub_research.py --selftest"
       - run: "uv run --no-project --python ${{ matrix.python }} python scripts/check_manifests.py"
       - run: "uv run --no-project --python ${{ matrix.python }} python skills/tubsub/scripts/tubsub_check.py README.md skills/tubsub/SKILL.md AGENTS.md"
       - working-directory: skills/thai-mock-naming
