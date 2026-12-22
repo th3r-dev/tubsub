@@ -1,6 +1,6 @@
 # Bench
 
-Three tests, all run on 2026-12-23 with Claude Sonnet as the writer. A "with skill" run read `skills/tubsub/SKILL.md`
+Five tests, all run on 2026-12-23 with Claude Sonnet as the writer. A "with skill" run read `skills/tubsub/SKILL.md`
 first. A baseline run was told not to read any skill. Every output is in [`bench/`](bench/).
 
 ## 1. Four work tasks (skill-creator method)
@@ -64,6 +64,17 @@ labelled as assumed.
 writing is the owner's call. A project can allow it with a `.tubsub.toon` row.
 
 The references were written from memory by the agents. They match real papers, but nobody checked them online.
+
+## 4. Wording council
+
+The five-reader council run on the baseline notice from test 1, which already had 0 checker errors. It found
+the order, an ambiguous `ข้อมูล` and a missing "after logging in" step. See [`bench/council/`](bench/council/).
+
+## 5. A real team chat message
+
+A message a Thai dev wrote, mocked, translated back from English three ways. Emoji mode was the only run that kept
+the human's `✅` and `⚠️` section heads. The checker passes the human message with 0 errors. See
+[`bench/chat-message/`](bench/chat-message/).
 
 ## Rerun
 

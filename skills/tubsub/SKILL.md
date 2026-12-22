@@ -125,6 +125,41 @@ echo "เปิดตั๋วไว้แล้ว" | uv run --no-project pytho
 Fix every error. Read every warning and fix it unless the text needs it. The checker can't judge meaning, so
 read the result once as the reader would.
 
+## 7. Council for text that leaves the team
+
+Some text leaves the team: a customer notice, a release note, a manual chapter, a published translation or a
+glossary decision. For those, convene the wording council in [`references/council.md`](references/council.md). Five readers each review the draft through
+one lens. They are a Thai dev, an end user, a skimmer, a newcomer, and a fact keeper who holds it against the source. They
+review each other blind, and you apply the edits. On Claude Code each reader runs as the plugin's `wording-advisor`
+agent. Skip the council for chat and internal tickets, where the checker is enough.
+
+## 8. Emoji mode
+
+Off by default. Turn it on when the user asks ("emoji mode", "ใส่ emoji", "แบบมี emoji") or when the project's
+`.tubsub.toon` has a `modes` table with an `emoji` row:
+
+```toon
+modes[1]{name}:
+  emoji
+```
+
+It is for chat, ticket comments and status updates, where a reader scans for what is done and what needs them.
+Five markers, each with one meaning:
+
+| Marker | Means | Example |
+|---|---|---|
+| ✅ | done | `✅ ทำไว้แล้ว` |
+| ⚠️ | watch out, a risk | `⚠️ ระวังตอน POC` |
+| ❌ | failed or blocked | `❌ deploy ไม่ผ่าน` |
+| ❓ | needs an answer | `❓ ใช้ dump รอบไหน` |
+| 👉 | next step, or the ask | `👉 ขอดูแผน Dev` |
+
+- One marker, at the start of a heading or a line. Never mid-sentence, never two on a line.
+- The words still say it. A reader who can't see the emoji loses nothing.
+- No other emoji, and none in commits, code, manuals or documents.
+
+The checker enforces it with `--emoji`, or on its own when `.tubsub.toon` turns the mode on.
+
 ## Examples
 
 **Ticket (dev).** Source: "This ticket deploys the new firewall rule. It was tested on staging and is ready to merge."
