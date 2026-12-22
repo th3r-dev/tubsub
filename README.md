@@ -23,6 +23,7 @@ short, and only what the reader needs goes in.
   web pages, learn the glossary card, and save the word you pick to `.tubsub.toon`.
 - `skills/tubsub/references/council.md` and `agents/wording-advisor.md`: a wording council of five readers for text
   that leaves the team.
+- Emoji mode (off by default): ✅ ⚠️ ❌ ❓ 👉 as status markers in chat and ticket comments. See `SKILL.md` section 8.
 - `skills/thai-mock-naming/`: made-up Thai people and companies that are obviously fake on sight (`ทดสอบ นามสมมุติ`),
   with a name generator and a linter for real-looking mock names. Moved here from th3-skills.
 - `skills/tubsub/scripts/tubsub_check.py`: a stdlib checker (Python 3.8+) that flags avoided words and stock
