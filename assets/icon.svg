@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#F2B705"/>
+  <rect x="56" y="96" width="400" height="136" rx="40" fill="#111111"/>
+  <text x="256" y="194" text-anchor="middle" font-family="'Sukhumvit Set', 'Noto Sans Thai', Thonburi, sans-serif" font-size="88" font-weight="700" fill="#9A9A9A">ตั๋ว</text>
+  <line x1="150" y1="170" x2="362" y2="170" stroke="#F2B705" stroke-width="14" stroke-linecap="round"/>
+  <path d="M256 250 v38 m-22 -20 l22 22 l22 -22" fill="none" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="56" y="306" width="400" height="136" rx="40" fill="#FFFFFF" stroke="#111111" stroke-width="10"/>
+  <text x="256" y="398" text-anchor="middle" font-family="Menlo, 'SF Mono', monospace" font-size="78" font-weight="700" fill="#111111">ticket</text>
+</svg>

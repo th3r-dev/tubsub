@@ -1,0 +1,11 @@
+{
+  "name": "tubsub",
+  "version": "0.1.0",
+  "description": "Thai and English work text the way Thai teams talk: short, plain, work terms kept as the team says them (ticket, never ตั๋ว).",
+  "author": { "name": "th3r", "url": "https://github.com/th3r-dev" },
+  "homepage": "https://github.com/th3r-dev/tubsub",
+  "repository": "https://github.com/th3r-dev/tubsub",
+  "license": "MIT",
+  "keywords": ["thai", "localization", "translation", "writing", "i18n"],
+  "skills": ["./skills/tubsub"]
+}

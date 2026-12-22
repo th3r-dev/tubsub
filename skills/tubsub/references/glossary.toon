@@ -1,0 +1,78 @@
+terms[77]{en,dev,user,avoid,allow,note}:
+  ticket,ticket,เรื่องที่แจ้ง,ตั๋ว,ตั๋วเครื่องบิน|ตั๋วรถ|ตั๋วหนัง|ตั๋วคอนเสิร์ต|ตั๋วเงิน,Jira or GitHub work item
+  issue,issue,ปัญหา,ประเด็นปัญหา,,GitHub issue or bug report
+  bug,bug,ข้อผิดพลาด,แมลง|ข้อบกพร่องของโปรแกรม,,
+  rule,rule,เงื่อนไข,กฎ,กฎหมาย|กฎกระทรวง|กฎระเบียบ|กฎเกณฑ์,lint/firewall/alert/business rule
+  policy,policy,นโยบาย,,,
+  branch,branch,branch,กิ่ง|สาขาของโค้ด,,git branch
+  merge,merge,รวม,ผสาน|การผสาน,,
+  commit,commit,บันทึกการแก้ไข,ผูกมัด|การยืนยันข้อมูล|คอมมิต,,
+  pull request,PR,คำขอรวมโค้ด,คำขอดึง|คำร้องขอดึง,,
+  push,push,push,ผลักโค้ด|ผลักขึ้น,,
+  repository,repo,repo,คลังเก็บโค้ด|ที่เก็บข้อมูล|รีโพสิทอรี,,
+  fork,fork,fork,ส้อม|แยกสาย,,
+  deploy,deploy,ขึ้นระบบ,ปรับใช้|การปรับใช้|นำไปปรับใช้|ดีพลอย,,
+  release,release,เวอร์ชันใหม่,การเผยแพร่รุ่น|การปล่อยรุ่น,,
+  hotfix,hotfix,แก้ด่วน,โปรแกรมแก้ไขด่วน,,
+  rollback,rollback,ย้อนกลับเวอร์ชัน,การม้วนกลับ|ม้วนกลับ,,
+  build,build,build,การสร้างโปรแกรม,,CI build
+  pipeline,pipeline,ขั้นตอนอัตโนมัติ,ท่อส่ง|ไปป์ไลน์,,CI/CD pipeline
+  workflow,workflow,ขั้นตอนการทำงาน,ผังงานการไหล,,
+  environment,environment,ระบบ,สภาพแวดล้อมการทำงาน,,dev/test/prod
+  production,production,ระบบจริง,,,prod environment
+  staging,staging,ระบบทดสอบ,การจัดฉาก,,
+  server,server,เซิร์ฟเวอร์,เครื่องแม่ข่าย|เครื่องบริการ,,
+  container,container,container,ภาชนะ|ตู้บรรจุ,ตู้คอนเทนเนอร์,Docker/Podman container
+  instance,instance,เครื่อง,ตัวอย่างของคลาส|อินสแตนซ์,,
+  cluster,cluster,cluster,กลุ่มก้อน|คลัสเตอร์,,
+  log,log,ประวัติการใช้งาน,บันทึกปูม|ปูม,,
+  error,error,ข้อผิดพลาด,ความผิดพลาดร้ายแรง,,
+  timeout,timeout,หมดเวลา,การหมดเวลารอคอย,,
+  cache,cache,cache,หน่วยความจำแคช,,
+  query,query,ค้นหา,การสอบถาม|ควิรี|คิวรี,,database query
+  schema,schema,โครงสร้างข้อมูล,สคีมา|เค้าร่าง|แผนผังข้อมูล,,
+  index,index,index,ดัชนีฐานข้อมูล,,database index
+  payload,payload,ข้อมูลที่ส่ง,น้ำหนักบรรทุก|เพย์โหลด,,
+  endpoint,endpoint,endpoint,จุดปลายทาง|จุดสิ้นสุด,,API endpoint
+  token,token,token,,,auth or model token
+  database,ฐานข้อมูล,ฐานข้อมูล,ดาต้าเบส,,
+  file,ไฟล์,ไฟล์,แฟ้มข้อมูล,,
+  folder,โฟลเดอร์,โฟลเดอร์,,,
+  column,คอลัมน์,คอลัมน์,สดมภ์,,
+  record,record,รายการ,ระเบียน|เรคคอร์ด,,database row
+  field,field,ช่องข้อมูล,เขตข้อมูล|ฟิลด์ข้อมูล,,
+  dropdown,dropdown,รายการให้เลือก,เมนูแบบเลื่อนลง|ดรอปดาวน์,,
+  checkbox,checkbox,ช่องติ๊ก,กล่องกาเครื่องหมาย|เช็คบ็อกซ์,,
+  dashboard,dashboard,แดชบอร์ด,แผงควบคุม|แผงหน้าปัด,,
+  feature,feature,ฟีเจอร์,คุณลักษณะ|คุณสมบัติเด่น,,
+  requirement,requirement,ความต้องการ,ข้อกำหนดความต้องการ,,
+  spec,spec,ข้อกำหนด,ข้อกำหนดจำเพาะ,,
+  framework,framework,framework,กรอบงาน|โครงร่างงาน|กรอบการทำงาน,,
+  library,library,library,ห้องสมุดโค้ด|คลังโปรแกรม,,code library
+  template,template,เทมเพลต,,,
+  config,config,การตั้งค่า,การกำหนดค่าคอนฟิก|คอนฟิก,,
+  permission,permission,สิทธิ์,,,
+  role,role,บทบาท,,,user role
+  account,account,บัญชีผู้ใช้,,,
+  login,login,เข้าสู่ระบบ,ล็อคอิน,,
+  password,password,รหัสผ่าน,พาสเวิร์ด,,
+  upload,อัปโหลด,อัปโหลด,อัพโหลด|การนำขึ้น,,Royal Institute spelling
+  update,อัปเดต,อัปเดต,อัพเดท|อัพเดต|อัปเดท,,Royal Institute spelling
+  sync,sync,ซิงก์,ประสานเวลา|การประสานข้อมูล|ซิงค์,,
+  refresh,refresh,รีเฟรช,ฟื้นฟูหน้า|ทำให้สดใหม่,,
+  reset,reset,รีเซ็ต,ตั้งค่าใหม่ทั้งหมดอีกครั้ง|รีเซต,,
+  browser,browser,เบราว์เซอร์,โปรแกรมค้นดูเว็บ|บราวเซอร์,,
+  app,แอป,แอป,โปรแกรมประยุกต์|แอพ,,
+  link,ลิงก์,ลิงก์,การเชื่อมโยงหลายมิติ|ลิ้งค์|ลิงค์,,
+  review,review,ตรวจ,ทบทวนโค้ด|การทบทวน,,code review
+  test case,test case,เคสทดสอบ,,,formal documents may say กรณีทดสอบ
+  mock,mock,ข้อมูลตัวอย่าง,ล้อเลียน|การจำลองล้อเลียน,,
+  sprint,sprint,รอบงาน,การวิ่งเร็ว|วิ่งระยะสั้น,,
+  backlog,backlog,งานค้าง,บันทึกงานค้างสะสม,,
+  story,story,เรื่องที่ผู้ใช้ต้องการ,,,user story
+  deadline,deadline,กำหนดส่ง,,,
+  agent,agent,agent,,,AI agent
+  skill,skill,skill,ทักษะของเอเจนต์,,agent skill
+  prompt,prompt,คำสั่ง,คำกระตุ้น,,
+  model,model,โมเดล,แบบจำลองภาษา,,AI model
+  plugin,plugin,ปลั๊กอิน,ส่วนเสริมโปรแกรม|โปรแกรมเสริม,,

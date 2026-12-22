@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Flag Thai and English prose that a Thai team would stumble on.
+
+Errors: a work term in a word nobody on the team says (ticket as ตั๋ว, rule as กฎ),
+and Thai stock phrases that mark machine writing. Warnings: periods mid-paragraph in Thai,
+long Thai paragraphs, long English sentences, em dashes, English AI-tell words.
+
+Usage: tubsub_check.py FILE... | -   [--glossary FILE] [--strict] [--quiet] [--selftest]
+A `.tubsub.toon` in the working directory is loaded on top of the base glossary.
+"""
+import argparse
+import csv
+import re
+import sys
+from pathlib import Path
+
+BASE_GLOSSARY = Path(__file__).resolve().parent.parent / "references" / "glossary.toon"
+PROJECT_GLOSSARY = ".tubsub.toon"
+
+THAI_CHAR = re.compile(r"[\u0E00-\u0E7F]")
+THAI_PERIOD = re.compile(r"(?<=[\u0E01-\u0E5B])\.\s+(?=[\u0E01-\u0E5B])")
+INLINE_CODE = re.compile(r"`[^`\n]*`")
+URL = re.compile(r"https?://\S+")
+EN_WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’-]*")
+TOON_HEADER = re.compile(r"^\s*(\w+)\[(\d+)\]\{([^}]*)\}:\s*$")
+
+THAI_PARAGRAPH_LIMIT = 350
+EN_SENTENCE_LIMIT = 28
+CONNECTORS = ("ซึ่ง", "ดังนั้น")
+
+FORBIDDEN_TH = [
+    ("ในยุคปัจจุบัน", ""),
+    ("ในโลกปัจจุบัน", ""),
+    ("เป็นที่ทราบกันดีว่า", ""),
+    ("เป็นที่รู้กันว่า", ""),
+    ("ปฏิเสธไม่ได้ว่า", ""),
+    ("เป็นสิ่งสำคัญที่ต้องตระหนัก", ""),
+    ("มีความสำคัญ", ""),
+    ("ในเรื่องของ", ""),
+    ("ในส่วนของ", ""),
+    ("อย่างมหาศาล", ""),
+    ("โดยสรุปแล้ว", ""),
+    ("กล่าวโดยสรุป", ""),
+    ("นั่นเอง!", ""),
+    ("ทำการ", "วันทำการ|เวลาทำการ|ทำการบ้าน|ที่ทำการ"),
+    ("(?<![\u0E01-\u0E2E])การที่[^\n]{0,40}?(?<!เท่า)นั้น", ""),
+]
+
+AI_WORDS_EN = [
+    "delve", "delves", "leverage", "leveraging", "seamless", "seamlessly", "crucial", "pivotal",
+    "tapestry", "testament", "showcase", "showcasing", "underscore", "underscores", "meticulous",
+    "meticulously", "vibrant", "intricate", "interplay", "garner", "bolster", "bolstered",
+    "additionally", "furthermore", "moreover", "it's worth noting", "in today's", "plays a key role",
+]
+AI_WORDS_RE = re.compile(r"\b(" + "|".join(re.escape(w) for w in AI_WORDS_EN) + r")\b", re.IGNORECASE)
+
+
+def parse_toon(text):
+    """Read the tabular arrays of a TOON document into {name: [row dict, ...]}."""
+    tables = {}
+    fields = None
+    name = None
+    for line in text.splitlines():
+        header = TOON_HEADER.match(line)
+        if header:
+            name = header.group(1)
+            fields = [f.strip() for f in header.group(3).split(",")]
+            tables[name] = []
+            continue
+        if fields is None or not line.strip():
+            continue
+        if not line.startswith(" "):
+            fields = None
+            continue
+        values = next(csv.reader([line.strip()]))
+        values += [""] * (len(fields) - len(values))
+        tables[name].append(dict(zip(fields, (v.strip() for v in values))))
+    return tables
+
+
+def load_glossary(extra=None):
+    """Base glossary, then the project file, then --glossary; later rows replace earlier ones by `en`."""
+    paths = [BASE_GLOSSARY]
+    if Path(PROJECT_GLOSSARY).is_file():
+        paths.append(Path(PROJECT_GLOSSARY))
+    if extra:
+        paths.append(Path(extra))
+    terms = {}
+    for path in paths:
+        for row in parse_toon(path.read_text(encoding="utf-8")).get("terms", []):
+            terms[row["en"].lower()] = row
+    return list(terms.values())
+
+
+def split_bar(value):
+    return [v for v in (value or "").split("|") if v]
+
+
+def blank(match):
+    return " " * len(match.group(0))
+
+
+def mask_lines(text):
+    """Prose lines with code blocks, inline code and URLs blanked, so line and column numbers hold."""
+    masked = []
+    in_fence = False
+    lines = text.splitlines()
+    front_end = frontmatter_end(lines)
+    for number, line in enumerate(lines):
+        if number <= front_end:
+            masked.append("")
+            continue
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            masked.append("")
+            continue
+        if in_fence:
+            masked.append("")
+            continue
+        masked.append(URL.sub(blank, INLINE_CODE.sub(blank, line)))
+    return masked
+
+
+def frontmatter_end(lines):
+    """Index of the closing --- of a YAML frontmatter block, or -1 when there is none."""
+    if not lines or lines[0].strip() != "---":
+        return -1
+    for number, line in enumerate(lines[1:], 1):
+        if line.strip() == "---":
+            return number
+    return -1
+
+
+def blank_words(line, words):
+    for word in sorted(words, key=len, reverse=True):
+        line = line.replace(word, " " * len(word))
+    return line
+
+
+def avoid_hits(line, row):
+    line = blank_words(line, split_bar(row.get("allow")))
+    taken = []
+    hits = []
+    for word in sorted(split_bar(row.get("avoid")), key=len, reverse=True):
+        start = line.find(word)
+        while start != -1:
+            span = (start, start + len(word))
+            if not any(a < span[1] and span[0] < b for a, b in taken):
+                taken.append(span)
+                hits.append(word)
+            start = line.find(word, start + 1)
+    return hits
+
+
+def forbidden_hits(line):
+    hits = []
+    for pattern, allow in FORBIDDEN_TH:
+        clean = blank_words(line, split_bar(allow))
+        hits += [m.group(0) for m in re.finditer(pattern, clean)]
+    return hits
+
+
+def paragraphs(masked):
+    """(first line number, joined text) for each block of prose lines; headings, tables and list items stand alone."""
+    block = []
+    start = 0
+    for number, line in enumerate(masked, 1):
+        stripped = line.strip()
+        standalone = stripped.startswith(("#", "|", "- ", "* ", ">")) or re.match(r"\d+\.\s", stripped)
+        if not stripped or standalone:
+            if block:
+                yield start, " ".join(block)
+                block = []
+            if stripped and not stripped.startswith(("#", "|")):
+                yield number, stripped
+            continue
+        if not block:
+            start = number
+        block.append(stripped)
+    if block:
+        yield start, " ".join(block)
+
+
+def thai_ratio(text):
+    letters = [c for c in text if not c.isspace()]
+    return len(THAI_CHAR.findall(text)) / len(letters) if letters else 0.0
+
+
+def check_text(text, glossary):
+    """Return [(line, level, rule, message)] for one document."""
+    found = []
+    masked = mask_lines(text)
+    for number, line in enumerate(masked, 1):
+        for row in glossary:
+            for word in avoid_hits(line, row):
+                use = row.get("dev") or row["en"]
+                user = row.get("user")
+                hint = use if not user or user == use else "%s (end users: %s)" % (use, user)
+                found.append((number, "error", "term", "%s -> %s" % (word, hint)))
+        for phrase in forbidden_hits(line):
+            found.append((number, "error", "phrase", "%s: cut it or say it plainly" % phrase))
+        if THAI_PERIOD.search(line):
+            found.append((number, "warn", "period", "Thai period mid-paragraph: let a space end the sentence"))
+        if "\u2014" in line:
+            found.append((number, "warn", "dash", "em dash: use a comma, a colon or two sentences"))
+        for word in AI_WORDS_RE.findall(line):
+            found.append((number, "warn", "ai-word", "%s: use a plain word" % word))
+    for number, para in paragraphs(masked):
+        if thai_ratio(para) >= 0.2:
+            if len(para) > THAI_PARAGRAPH_LIMIT:
+                found.append((number, "warn", "length", "Thai paragraph of %d characters: cut or split" % len(para)))
+            for connector in CONNECTORS:
+                if para.count(connector) > 1:
+                    found.append((number, "warn", "connector", "%s %d times in one paragraph" % (connector, para.count(connector))))
+        else:
+            for sentence in re.split(r"(?<=[.!?])[*_)\"'`]*\s+", para):
+                words = len(EN_WORD.findall(sentence))
+                if words > EN_SENTENCE_LIMIT:
+                    found.append((number, "warn", "length", "English sentence of %d words: split it" % words))
+    return sorted(found)
+
+
+def selftest():
+    glossary = load_glossary()
+    cases = [
+        ("เปิดตั๋วไว้แล้ว", {"term"}),
+        ("เปิด ticket ไว้แล้ว", set()),
+        ("ซื้อตั๋วเครื่องบินไว้แล้ว", set()),
+        ("เพิ่มกฎใน firewall", {"term"}),
+        ("ตามกฎหมายแรงงาน", set()),
+        ("ต้องทำการ deploy ก่อน", {"phrase"}),
+        ("ส่งภายใน 3 วันทำการ", set()),
+        ("นำไปปรับใช้บน server", {"term"}),
+        ("ใช้คำสั่ง `ตั๋ว` เป็นตัวอย่าง", set()),
+        ("```\nตั๋ว\n```", set()),
+        ("ในส่วนของระบบ", {"phrase"}),
+        ("การที่ระบบล่มนั้นเกิดจาก DB", {"phrase"}),
+        ("ดูรายการที่มีสถานะ Completed เท่านั้น", set()),
+        ("เอกสารกรณีทดสอบระบบ", set()),
+        ("ระบบทำงานเร็วขึ้น. ใช้ memory น้อยลง", {"period"}),
+        ("We delve into the code.", {"ai-word"}),
+        ("Fix it now \u2014 today.", {"dash"}),
+        ("ก" * 400, {"length"}),
+        (" ".join(["word"] * 30) + ".", {"length"}),
+        ("ซึ่งระบบ ซึ่งทีม", {"connector"}),
+        ("---\ndescription: ตั๋ว\n---\nเปิด ticket", set()),
+        ("อัพเดทเวอร์ชันแล้ว", {"term"}),
+    ]
+    failed = 0
+    for text, expected in cases:
+        got = {rule for _, _, rule, _ in check_text(text, glossary)}
+        if got != expected:
+            failed += 1
+            print("FAIL %r: expected %s, got %s" % (text[:40], sorted(expected), sorted(got)))
+    project = parse_toon("terms[1]{en,dev,user,avoid,allow,note}:\n  operator,ผู้ประกอบอุตสาหกรรม,ผู้ประกอบอุตสาหกรรม,ผู้ประกอบการ,,\n")
+    merged = {r["en"]: r for r in glossary}
+    merged.update({r["en"]: r for r in project["terms"]})
+    if {r for _, _, r, _ in check_text("ผู้ประกอบการส่งแบบ", list(merged.values()))} != {"term"}:
+        failed += 1
+        print("FAIL project override")
+    override = dict(merged)
+    override["ticket"] = dict(merged["ticket"], avoid="")
+    if check_text("เปิดตั๋วไว้แล้ว", list(override.values())):
+        failed += 1
+        print("FAIL project row replaces base row")
+    total = len(cases) + 2
+    print("selftest: %d/%d passed" % (total - failed, total))
+    return 1 if failed else 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("paths", nargs="*", help="files to check, or - for stdin")
+    parser.add_argument("--glossary", help="extra TOON glossary; its rows replace base rows with the same en")
+    parser.add_argument("--strict", action="store_true", help="warnings fail too")
+    parser.add_argument("--quiet", action="store_true", help="print nothing, exit code only")
+    parser.add_argument("--selftest", action="store_true")
+    args = parser.parse_args(argv)
+    if args.selftest:
+        return selftest()
+    if not args.paths:
+        parser.error("give a file, or - for stdin")
+    glossary = load_glossary(args.glossary)
+    errors = warnings = 0
+    for name in args.paths:
+        text = sys.stdin.read() if name == "-" else Path(name).read_text(encoding="utf-8")
+        for number, level, rule, message in check_text(text, glossary):
+            errors += level == "error"
+            warnings += level == "warn"
+            if not args.quiet:
+                print("%s:%d: %s %s: %s" % (name, number, level, rule, message))
+    if not args.quiet:
+        print("%d errors, %d warnings" % (errors, warnings), file=sys.stderr)
+    return 1 if errors or (args.strict and warnings) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
