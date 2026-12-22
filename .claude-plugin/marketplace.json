@@ -10,7 +10,7 @@
     {
       "name": "tubsub",
       "description": "Short, plain Thai and English, with work terms kept as the team says them.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source": "./",
       "category": "productivity",
       "keywords": [
