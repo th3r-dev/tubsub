@@ -4,9 +4,11 @@
 Errors: a work term in a word nobody on the team says (ticket as ตั๋ว, rule as กฎ),
 and Thai stock phrases that mark machine writing. Warnings: periods mid-paragraph in Thai,
 long Thai paragraphs, long English sentences, em dashes, English AI-tell words.
+In emoji mode, also any emoji outside the five markers, or not at the start of a line.
 
-Usage: tubsub_check.py FILE... | -   [--glossary FILE] [--strict] [--quiet] [--selftest]
-A `.tubsub.toon` in the working directory is loaded on top of the base glossary.
+Usage: tubsub_check.py FILE... | -   [--glossary FILE] [--emoji] [--strict] [--quiet] [--selftest]
+A `.tubsub.toon` in the working directory is loaded on top of the base glossary; a `modes`
+table with an `emoji` row there turns emoji mode on.
 """
 import argparse
 import csv
@@ -27,6 +29,10 @@ TOON_HEADER = re.compile(r"^\s*(\w+)\[(\d+)\]\{([^}]*)\}:\s*$")
 THAI_PARAGRAPH_LIMIT = 350
 EN_SENTENCE_LIMIT = 28
 CONNECTORS = ("ซึ่ง", "ดังนั้น")
+
+EMOJI_MARKERS = {"\u2705": "done", "\u26a0": "watch out", "\u274c": "failed or blocked", "\u2753": "needs an answer", "\U0001f449": "next step or ask"}
+EMOJI = re.compile("[\U0001f000-\U0001faff\u2600-\u27bf\u2b00-\u2bff]\ufe0f?")
+LINE_START = re.compile(r"^\s*(?:#+|[-*+>]|\d+[.)])?\s*(?:\*\*)?")
 
 FORBIDDEN_TH = [
     ("ในยุคปัจจุบัน", ""),
@@ -76,6 +82,14 @@ def parse_toon(text):
         values += [""] * (len(fields) - len(values))
         tables[name].append(dict(zip(fields, (v.strip() for v in values))))
     return tables
+
+
+def project_modes():
+    """Mode names from the `modes` table of the project file."""
+    if not Path(PROJECT_GLOSSARY).is_file():
+        return set()
+    rows = parse_toon(Path(PROJECT_GLOSSARY).read_text(encoding="utf-8")).get("modes", [])
+    return {row.get("name", "").lower() for row in rows}
 
 
 def load_glossary(extra=None):
@@ -192,37 +206,59 @@ def thai_ratio(text):
     return len(THAI_CHAR.findall(text)) / len(letters) if letters else 0.0
 
 
-def check_text(text, glossary):
-    """Return [(line, level, rule, message)] for one document."""
+def emoji_hits(line):
+    """Messages for each emoji that breaks emoji mode: not a marker, a second one, or not at the line start."""
     found = []
+    start = LINE_START.match(line).end()
+    for index, match in enumerate(EMOJI.finditer(line)):
+        mark = match.group(0).rstrip("\ufe0f")
+        if mark not in EMOJI_MARKERS:
+            found.append("%s is not a marker: use %s" % (mark, " ".join(EMOJI_MARKERS)))
+        elif index:
+            found.append("%s: one marker per line" % mark)
+        elif match.start() != start:
+            found.append("%s: put the marker at the start of the line" % mark)
+    return found
+
+
+def term_hint(row):
+    use = row.get("dev") or row["en"]
+    user = row.get("user")
+    return use if not user or user == use else "%s (end users: %s)" % (use, user)
+
+
+def line_findings(line, glossary, emoji):
+    """(level, rule, message) for one masked line."""
+    found = [("error", "term", "%s -> %s" % (word, term_hint(row))) for row in glossary for word in avoid_hits(line, row)]
+    found += [("error", "phrase", "%s: cut it or say it plainly" % phrase) for phrase in forbidden_hits(line)]
+    if any(is_sentence_period(m.group(1)) for m in THAI_PERIOD.finditer(line)):
+        found.append(("warn", "period", "Thai period mid-paragraph: let a space end the sentence"))
+    if "\u2014" in line:
+        found.append(("warn", "dash", "em dash: use a comma, a colon or two sentences"))
+    found += [("warn", "ai-word", "%s: use a plain word" % word) for word in AI_WORDS_RE.findall(line)]
+    if emoji:
+        found += [("warn", "emoji", message) for message in emoji_hits(line)]
+    return found
+
+
+def paragraph_findings(para):
+    """(level, rule, message) for one paragraph: length, and repeated connectors in Thai."""
+    if thai_ratio(para) < 0.2:
+        lengths = (len(EN_WORD.findall(s)) for s in re.split(r"(?<=[.!?])[*_)\"'`]*\s+", para))
+        return [("warn", "length", "English sentence of %d words: split it" % n) for n in lengths if n > EN_SENTENCE_LIMIT]
+    found = []
+    if len(para) > THAI_PARAGRAPH_LIMIT:
+        found.append(("warn", "length", "Thai paragraph of %d characters: cut or split" % len(para)))
+    counts = ((c, para.count(c)) for c in CONNECTORS)
+    found += [("warn", "connector", "%s %d times in one paragraph" % (c, n)) for c, n in counts if n > 1]
+    return found
+
+
+def check_text(text, glossary, emoji=False):
+    """Return [(line, level, rule, message)] for one document."""
     masked = mask_lines(text)
-    for number, line in enumerate(masked, 1):
-        for row in glossary:
-            for word in avoid_hits(line, row):
-                use = row.get("dev") or row["en"]
-                user = row.get("user")
-                hint = use if not user or user == use else "%s (end users: %s)" % (use, user)
-                found.append((number, "error", "term", "%s -> %s" % (word, hint)))
-        for phrase in forbidden_hits(line):
-            found.append((number, "error", "phrase", "%s: cut it or say it plainly" % phrase))
-        if any(is_sentence_period(m.group(1)) for m in THAI_PERIOD.finditer(line)):
-            found.append((number, "warn", "period", "Thai period mid-paragraph: let a space end the sentence"))
-        if "\u2014" in line:
-            found.append((number, "warn", "dash", "em dash: use a comma, a colon or two sentences"))
-        for word in AI_WORDS_RE.findall(line):
-            found.append((number, "warn", "ai-word", "%s: use a plain word" % word))
-    for number, para in paragraphs(masked):
-        if thai_ratio(para) >= 0.2:
-            if len(para) > THAI_PARAGRAPH_LIMIT:
-                found.append((number, "warn", "length", "Thai paragraph of %d characters: cut or split" % len(para)))
-            for connector in CONNECTORS:
-                if para.count(connector) > 1:
-                    found.append((number, "warn", "connector", "%s %d times in one paragraph" % (connector, para.count(connector))))
-        else:
-            for sentence in re.split(r"(?<=[.!?])[*_)\"'`]*\s+", para):
-                words = len(EN_WORD.findall(sentence))
-                if words > EN_SENTENCE_LIMIT:
-                    found.append((number, "warn", "length", "English sentence of %d words: split it" % words))
+    found = [(n,) + f for n, line in enumerate(masked, 1) for f in line_findings(line, glossary, emoji)]
+    found += [(n,) + f for n, para in paragraphs(masked) for f in paragraph_findings(para)]
     return sorted(found)
 
 
@@ -256,7 +292,25 @@ def selftest():
         ("เคาะแล้ว (เจ้าของงาน)", {"term"}),
         ("ผู้รับเหมาส่งงานให้เจ้าของงานก่อสร้าง", set()),
     ]
+    emoji_cases = [
+        ("\u2705 ทำไว้แล้ว", set()),
+        ("\u26a0\ufe0f ระวังตอน POC", set()),
+        ("- \U0001f449 ขอดูแผน Dev", set()),
+        ("## \u274c deploy ไม่ผ่าน", set()),
+        ("\U0001f680 deploy แล้ว", {"emoji"}),
+        ("deploy แล้ว \u2705", {"emoji"}),
+        ("\u2705 \u2705 เสร็จ", {"emoji"}),
+        ("ใช้ `\U0001f680` เป็นตัวอย่าง", set()),
+    ]
     failed = 0
+    if check_text("\U0001f680 deploy แล้ว", glossary):
+        failed += 1
+        print("FAIL emoji checks stay off unless asked")
+    for text, expected in emoji_cases:
+        got = {rule for _, _, rule, _ in check_text(text, glossary, emoji=True)}
+        if got != expected:
+            failed += 1
+            print("FAIL emoji %r: expected %s, got %s" % (text[:40], sorted(expected), sorted(got)))
     for text, expected in cases:
         got = {rule for _, _, rule, _ in check_text(text, glossary)}
         if got != expected:
@@ -273,7 +327,7 @@ def selftest():
     if check_text("เปิดตั๋วไว้แล้ว", list(override.values())):
         failed += 1
         print("FAIL project row replaces base row")
-    total = len(cases) + 2
+    total = len(cases) + len(emoji_cases) + 3
     print("selftest: %d/%d passed" % (total - failed, total))
     return 1 if failed else 0
 
@@ -282,6 +336,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("paths", nargs="*", help="files to check, or - for stdin")
     parser.add_argument("--glossary", help="extra TOON glossary; its rows replace base rows with the same en")
+    parser.add_argument("--emoji", action="store_true", help="emoji mode: allow only the five markers, one at the start of a line")
     parser.add_argument("--strict", action="store_true", help="warnings fail too")
     parser.add_argument("--quiet", action="store_true", help="print nothing, exit code only")
     parser.add_argument("--selftest", action="store_true")
@@ -291,10 +346,11 @@ def main(argv=None):
     if not args.paths:
         parser.error("give a file, or - for stdin")
     glossary = load_glossary(args.glossary)
+    emoji = args.emoji or "emoji" in project_modes()
     errors = warnings = 0
     for name in args.paths:
         text = sys.stdin.read() if name == "-" else Path(name).read_text(encoding="utf-8")
-        for number, level, rule, message in check_text(text, glossary):
+        for number, level, rule, message in check_text(text, glossary, emoji):
             errors += level == "error"
             warnings += level == "warn"
             if not args.quiet:
