@@ -2,11 +2,35 @@
   "name": "tubsub",
   "version": "0.1.0",
   "description": "Thai and English work text the way Thai teams talk: short, plain, work terms kept as the team says them (ticket, never ตั๋ว).",
-  "author": { "name": "th3r", "url": "https://github.com/th3r-dev" },
+  "author": {
+    "name": "th3r",
+    "url": "https://github.com/th3r-dev"
+  },
   "homepage": "https://github.com/th3r-dev/tubsub",
   "repository": "https://github.com/th3r-dev/tubsub",
   "license": "MIT",
-  "keywords": ["thai", "localization", "translation", "writing", "i18n"],
+  "keywords": [
+    "thai",
+    "thai-language",
+    "localization",
+    "l10n",
+    "i18n",
+    "translation",
+    "transliteration",
+    "glossary",
+    "technical-writing",
+    "writing-style",
+    "ai-writing",
+    "claude-code",
+    "claude-skills",
+    "agent-skills",
+    "codex",
+    "gemini-cli",
+    "plugin",
+    "mock-data",
+    "test-data",
+    "pdpa"
+  ],
   "skills": "./skills/",
   "interface": {
     "displayName": "tubsub",
@@ -14,7 +38,9 @@
     "longDescription": "Writes and translates tickets, PRs, notices and manuals in short, plain Thai and English, keeping work terms as the team says them.",
     "developerName": "th3r",
     "category": "Productivity",
-    "capabilities": ["Instructions"],
+    "capabilities": [
+      "Instructions"
+    ],
     "websiteURL": "https://github.com/th3r-dev/tubsub",
     "defaultPrompt": [
       "Translate this ticket into Thai with tubsub.",

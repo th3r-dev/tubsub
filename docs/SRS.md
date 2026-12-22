@@ -38,7 +38,7 @@ what the reader needs. The open question is whether a short skill plus a glossar
   shall replace the base row with the same `en`.
 - FR-5: The checker shall exit 1 when it finds an error, 0 otherwise; `--strict` makes warnings fail too.
 - FR-6: `--selftest` shall run the checker's own cases and exit 0 only if all pass.
-- FR-7: Every manifest shall carry the same name and version; `scripts/check_manifests.py` shall fail otherwise.
+- FR-7: Every manifest shall carry the same name and version; `scripts/release.py check` shall fail otherwise.
 - FR-8: The skill shall be installable from its `skills/tubsub/SKILL.md` path alone (no plugin needed).
 
 ## 5. Non-Functional Requirements

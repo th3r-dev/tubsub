@@ -2,14 +2,39 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "tubsub",
   "description": "Thai and English work text the way Thai teams talk.",
-  "owner": { "name": "th3r", "url": "https://github.com/th3r-dev" },
+  "owner": {
+    "name": "th3r",
+    "url": "https://github.com/th3r-dev"
+  },
   "plugins": [
     {
       "name": "tubsub",
       "description": "Short, plain Thai and English, with work terms kept as the team says them.",
       "version": "0.1.0",
       "source": "./",
-      "category": "productivity"
+      "category": "productivity",
+      "keywords": [
+        "thai",
+        "thai-language",
+        "localization",
+        "l10n",
+        "i18n",
+        "translation",
+        "transliteration",
+        "glossary",
+        "technical-writing",
+        "writing-style",
+        "ai-writing",
+        "claude-code",
+        "claude-skills",
+        "agent-skills",
+        "codex",
+        "gemini-cli",
+        "plugin",
+        "mock-data",
+        "test-data",
+        "pdpa"
+      ]
     }
   ]
 }

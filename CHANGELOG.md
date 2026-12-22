@@ -8,4 +8,5 @@
 - **Research tool:** `tubsub_research.py` counts how people write a term in your own text or on web pages, and saves the word you pick.
 - **thai-mock-naming:** moved here from th3-skills 6.0.0. Made-up Thai people and companies that look fake on sight.
 - **Install:** Claude Code plugin, Codex plugin, Gemini CLI extension, `npx skills`, AGENTS.md, and pre-commit hooks for both checkers.
+- **Release:** pushing to `main` publishes the version in `plugin.json` as a GitHub release, with a zip per skill and checksums.
 - **Bench:** 100% of checks pass with the skill against 85% without, over four work tasks. See `docs/bench.md`.

@@ -2,10 +2,37 @@
   "name": "tubsub",
   "version": "0.1.0",
   "description": "Thai and English work text the way Thai teams talk: short, plain, work terms kept as the team says them (ticket, never ตั๋ว).",
-  "author": { "name": "th3r", "url": "https://github.com/th3r-dev" },
+  "author": {
+    "name": "th3r",
+    "url": "https://github.com/th3r-dev"
+  },
   "homepage": "https://github.com/th3r-dev/tubsub",
   "repository": "https://github.com/th3r-dev/tubsub",
   "license": "MIT",
-  "keywords": ["thai", "localization", "translation", "writing", "i18n"],
-  "skills": ["./skills/tubsub", "./skills/thai-mock-naming"]
+  "keywords": [
+    "thai",
+    "thai-language",
+    "localization",
+    "l10n",
+    "i18n",
+    "translation",
+    "transliteration",
+    "glossary",
+    "technical-writing",
+    "writing-style",
+    "ai-writing",
+    "claude-code",
+    "claude-skills",
+    "agent-skills",
+    "codex",
+    "gemini-cli",
+    "plugin",
+    "mock-data",
+    "test-data",
+    "pdpa"
+  ],
+  "skills": [
+    "./skills/tubsub",
+    "./skills/thai-mock-naming"
+  ]
 }
