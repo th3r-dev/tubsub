@@ -61,6 +61,10 @@ It exits 1 on any error. `--strict` makes warnings fail too, for CI.
 See [`docs/bench.md`](docs/bench.md): the same prompts run with and without the skill, scored by the checker
 and by assertions.
 
+## Used by
+
+Every prose-writing skill in [th3-skills](https://github.com/th3r-dev/th3-skills) (6.0.0 and later) writes Thai and English through tubsub.
+
 ## Credits
 
 The Thai rules are adapted from [kien-thai](https://github.com/chakrit/kien-thai) by Chakrit Wichian, and the
