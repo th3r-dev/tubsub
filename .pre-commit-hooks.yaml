@@ -1,0 +1,14 @@
+- id: tubsub
+  name: tubsub Thai/English wording
+  description: Flags work terms in dictionary Thai (ticket as ตั๋ว, rule as กฎ) and stock phrases.
+  entry: skills/tubsub/scripts/tubsub_check.py
+  language: script
+  types: [markdown]
+  pass_filenames: true
+- id: thai-mock-names
+  name: Thai mock names
+  description: Flags plausible-real Thai names (สมชาย ใจดี, มานี, ...) used as mock data.
+  entry: skills/thai-mock-naming/scripts/check_mock_names.py
+  language: script
+  types: [text]
+  pass_filenames: true

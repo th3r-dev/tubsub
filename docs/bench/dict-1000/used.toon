@@ -1,0 +1,159 @@
+used[158]{line,en,dictionary}:
+  1,pull,ฉุดดึง
+  1,regression,การถดถอย
+  1,benchmark,เกณฑ์เปรียบสมรรถนะ
+  1,merge conflict,ความขัดแย้งการผสาน
+  1,flaky test,การทดสอบเป็นขุย
+  1,pull request,คำขอดึง
+  1,requirement,ข้อกำหนดความต้องการ
+  3,button,กระดุม
+  3,inference,การอนุมาน
+  3,debug,กำจัดแมลง
+  5,restore,บูรณปฏิสังขรณ์
+  5,component,องค์ประกอบ
+  5,standup,การยืนขึ้น
+  5,pagination,การแบ่งหน้ากระดาษ
+  5,primary key,กุญแจปฐมภูมิ
+  5,root cause,สาเหตุราก
+  7,image,ภาพลักษณ์
+  7,context window,หน้าต่างบริบท
+  7,proxy,ผู้รับมอบฉันทะ
+  7,tag,ป้ายระบุ
+  7,sprint,การวิ่งเต็มฝีเท้า
+  7,root cause,สาเหตุราก
+  9,modal,หน้าต่างภาวะ
+  9,schema,เค้าร่างมโนภาพ
+  9,middleware,เครื่องกลางภัณฑ์
+  9,metric,มาตรวัดเมตริก
+  9,deadline,เส้นตาย
+  9,cherry-pick,เก็บเชอร์รี
+  11,framework,กรอบงาน
+  11,status code,รหัสสถานภาพ
+  11,blue-green deployment,การปรับใช้สีน้ำเงินเขียว
+  11,schema,เค้าร่างมโนภาพ
+  13,responsive,การตอบรับไว
+  13,status code,รหัสสถานภาพ
+  13,webhook,ตะขอเว็บ
+  13,audit,การตรวจเงินแผ่นดิน
+  13,stash,ที่ซ่อนของ
+  15,reproduce,สืบพันธุ์
+  15,restore,บูรณปฏิสังขรณ์
+  15,schema,เค้าร่างมโนภาพ
+  15,hallucination,อาการประสาทหลอน
+  15,transaction,ธุรกรรม
+  15,epic,มหากาพย์
+  15,button,กระดุม
+  15,backlog,งานคั่งค้างสะสม
+  17,rebase,ตั้งฐานใหม่
+  17,push,ผลักดัน
+  17,log,ท่อนซุง
+  17,props,อุปกรณ์ประกอบฉาก
+  17,context window,หน้าต่างบริบท
+  17,whitelist,บัญชีขาว
+  17,merge conflict,ความขัดแย้งการผสาน
+  19,agent,ตัวแทนนายหน้า
+  19,backup,การสำรองกำลัง
+  19,secret,ความลับ
+  19,sprint,การวิ่งเต็มฝีเท้า
+  19,inference,การอนุมาน
+  21,dashboard,แผงหน้าปัดรถ
+  21,dataset,ชุดข้อมูล
+  21,queue,แถวคอย
+  21,audit,การตรวจเงินแผ่นดิน
+  21,migration,การอพยพย้ายถิ่น
+  21,payload,น้ำหนักบรรทุก
+  21,backend,ส่วนหลังฉาก
+  23,downtime,เวลาตกต่ำ
+  23,scope,ขอบเขต
+  23,build,การก่อสร้าง
+  23,fine-tuning,การปรับละเอียด
+  23,framework,กรอบงาน
+  23,requirement,ข้อกำหนดความต้องการ
+  23,role,บทบาท
+  25,branch,กิ่งก้าน
+  25,pagination,การแบ่งหน้ากระดาษ
+  25,inference,การอนุมาน
+  25,coverage,การครอบคลุมกรมธรรม์
+  25,connection pool,สระการเชื่อมต่อ
+  25,seed data,ข้อมูลเมล็ดพันธุ์
+  25,API,ส่วนต่อประสานโปรแกรมประยุกต์
+  25,connection pool,สระการเชื่อมต่อ
+  27,render,การแสดงผลให้
+  27,exploit,การแสวงประโยชน์
+  27,API,ส่วนต่อประสานโปรแกรมประยุกต์
+  27,pull request,คำขอดึง
+  29,rebase,ตั้งฐานใหม่
+  29,instance,กรณีตัวอย่าง
+  29,authentication,การพิสูจน์ตัวจริง
+  29,canary release,การปล่อยนกขมิ้น
+  31,schema,เค้าร่างมโนภาพ
+  31,user story,เรื่องราวผู้ใช้
+  31,branch,กิ่งก้าน
+  31,diff,ผลต่าง
+  31,ticket,ตั๋ว
+  33,production,การผลิต
+  33,test case,กรณีทดสอบ
+  33,checkout,ชำระเงินออก
+  33,foreign key,กุญแจต่างด้าว
+  33,stakeholder,ผู้มีส่วนได้ส่วนเสีย
+  33,endpoint,จุดปลายทาง
+  33,cherry-pick,เก็บเชอร์รี
+  35,stakeholder,ผู้มีส่วนได้ส่วนเสีย
+  35,sharding,การแตกเป็นเศษกระเบื้อง
+  35,production,การผลิต
+  35,exploit,การแสวงประโยชน์
+  35,domain,อาณาเขต
+  37,blocker,ตัวขัดขวาง
+  37,foreign key,กุญแจต่างด้าว
+  37,props,อุปกรณ์ประกอบฉาก
+  37,pipeline,ท่อส่ง
+  37,release,การปลดปล่อย
+  39,component,องค์ประกอบ
+  39,hook,ตะขอเกี่ยว
+  39,render,การแสดงผลให้
+  39,backup,การสำรองกำลัง
+  39,fork,ส้อม
+  39,stage,เวทีการแสดง
+  39,diff,ผลต่าง
+  41,schema,เค้าร่างมโนภาพ
+  41,throughput,ปริมาณงานผ่าน
+  41,hook,ตะขอเกี่ยว
+  41,hallucination,อาการประสาทหลอน
+  41,canary release,การปล่อยนกขมิ้น
+  41,library,ห้องสมุด
+  41,payload,น้ำหนักบรรทุก
+  41,autoscaling,การปรับขนาดอัตโนมัติ
+  43,primary key,กุญแจปฐมภูมิ
+  43,staging,การจัดฉาก
+  43,fine-tuning,การปรับละเอียด
+  43,integration test,การสอบบูรณาการ
+  43,endpoint,จุดปลายทาง
+  43,bug,แมลง
+  43,root cause,สาเหตุราก
+  43,hash,เนื้อสับ
+  43,index,ดรรชนี
+  43,autoscaling,การปรับขนาดอัตโนมัติ
+  45,estimate,การประมาณการ
+  45,scope,ขอบเขต
+  45,ticket,ตั๋ว
+  45,hook,ตะขอเกี่ยว
+  45,role,บทบาท
+  45,migration,การอพยพย้ายถิ่น
+  45,hash,เนื้อสับ
+  45,fork,ส้อม
+  47,code review,การทบทวนประมวลคำสั่ง
+  47,message broker,นายหน้าสาร
+  47,benchmark,เกณฑ์เปรียบสมรรถนะ
+  47,orchestration,การเรียบเรียงวงดนตรี
+  47,hook,ตะขอเกี่ยว
+  47,container,ตู้บรรจุสินค้า
+  47,cookie,ขนมคุกกี้
+  49,row,แถวตอน
+  49,clone,โคลนสิ่งมีชีวิต
+  49,seed data,ข้อมูลเมล็ดพันธุ์
+  49,backend,ส่วนหลังฉาก
+  49,API,ส่วนต่อประสานโปรแกรมประยุกต์
+  49,fork,ส้อม
+  49,environment variable,ตัวแปรสิ่งแวดล้อม
+  49,downtime,เวลาตกต่ำ
+  49,build,การก่อสร้าง

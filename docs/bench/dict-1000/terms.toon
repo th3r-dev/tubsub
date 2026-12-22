@@ -1,0 +1,185 @@
+terms[184]{en,dictionary,said}:
+  ticket,ตั๋ว,ticket
+  rule,กฎ,rule
+  deploy,ปรับใช้,deploy
+  commit,ผูกมัด,commit
+  rollback,ม้วนกลับ,rollback
+  payload,น้ำหนักบรรทุก,payload
+  endpoint,จุดปลายทาง,endpoint
+  cron job,งานตารางเวลาโครนอส,cron job
+  load balancer,เครื่องถ่วงดุลภาระ,load balancer
+  feature flag,ธงคุณลักษณะ,feature flag
+  webhook,ตะขอเว็บ,webhook
+  retry,ลองใหม่อีกครา,retry
+  repository,คลังเก็บรักษา,repo
+  branch,กิ่งก้าน,branch
+  merge,ผสานรวม,merge
+  pull request,คำขอดึง,PR
+  merge conflict,ความขัดแย้งการผสาน,conflict
+  rebase,ตั้งฐานใหม่,rebase
+  cherry-pick,เก็บเชอร์รี,cherry-pick
+  stash,ที่ซ่อนของ,stash
+  tag,ป้ายระบุ,tag
+  fork,ส้อม,fork
+  clone,โคลนสิ่งมีชีวิต,clone
+  push,ผลักดัน,push
+  pull,ฉุดดึง,pull
+  checkout,ชำระเงินออก,checkout
+  diff,ผลต่าง,diff
+  blame,ตำหนิ,blame
+  hotfix,การซ่อมร้อน,hotfix
+  release,การปลดปล่อย,release
+  code review,การทบทวนประมวลคำสั่ง,code review
+  pipeline,ท่อส่ง,pipeline
+  build,การก่อสร้าง,build
+  artifact,โบราณวัตถุ,artifact
+  runner,นักวิ่ง,runner
+  job,อาชีพการงาน,job
+  stage,เวทีการแสดง,stage
+  staging,การจัดฉาก,staging
+  production,การผลิต,production
+  environment,สิ่งแวดล้อม,env
+  environment variable,ตัวแปรสิ่งแวดล้อม,env var
+  canary release,การปล่อยนกขมิ้น,canary
+  blue-green deployment,การปรับใช้สีน้ำเงินเขียว,blue-green
+  downtime,เวลาตกต่ำ,downtime
+  uptime,เวลาขึ้น,uptime
+  container,ตู้บรรจุสินค้า,container
+  image,ภาพลักษณ์,image
+  registry,สำนักทะเบียน,registry
+  cluster,กระจุกดาว,cluster
+  node,ปมปุ่ม,node
+  pod,ฝักถั่ว,pod
+  orchestration,การเรียบเรียงวงดนตรี,orchestration
+  autoscaling,การปรับขนาดอัตโนมัติ,autoscaling
+  instance,กรณีตัวอย่าง,instance
+  serverless,ไร้เครื่องแม่ข่าย,serverless
+  server,เครื่องแม่ข่าย,server
+  client,ลูกค้าผู้รับบริการ,client
+  cloud,ก้อนเมฆ,cloud
+  region,ภูมิภาค,region
+  bucket,ถังน้ำ,bucket
+  volume,ปริมาตร,volume
+  firewall,กำแพงไฟ,firewall
+  proxy,ผู้รับมอบฉันทะ,proxy
+  gateway,ประตูทางผ่าน,gateway
+  domain,อาณาเขต,domain
+  certificate,ประกาศนียบัตร,cert
+  latency,ความแฝง,latency
+  throughput,ปริมาณงานผ่าน,throughput
+  timeout,การหมดเวลานอก,timeout
+  log,ท่อนซุง,log
+  monitoring,การเฝ้าสังเกตการณ์,monitoring
+  alert,การเตือนภัย,alert
+  dashboard,แผงหน้าปัดรถ,dashboard
+  metric,มาตรวัดเมตริก,metric
+  trace,ร่องรอย,trace
+  incident,อุบัติการณ์,incident
+  root cause,สาเหตุราก,root cause
+  postmortem,การชันสูตรศพ,postmortem
+  on-call,อยู่บนสาย,on-call
+  backup,การสำรองกำลัง,backup
+  restore,บูรณปฏิสังขรณ์,restore
+  database,ฐานข้อมูล,database
+  query,ข้อซักถาม,query
+  table,โต๊ะ,table
+  column,เสาหลัก,column
+  row,แถวตอน,row
+  index,ดรรชนี,index
+  schema,เค้าร่างมโนภาพ,schema
+  migration,การอพยพย้ายถิ่น,migration
+  transaction,ธุรกรรม,transaction
+  deadlock,กุญแจตาย,deadlock
+  lock,แม่กุญแจ,lock
+  primary key,กุญแจปฐมภูมิ,primary key
+  foreign key,กุญแจต่างด้าว,foreign key
+  join,เข้าร่วม,join
+  replica,ของจำลอง,replica
+  sharding,การแตกเป็นเศษกระเบื้อง,sharding
+  cache,ที่ซ่อนเสบียง,cache
+  queue,แถวคอย,queue
+  message broker,นายหน้าสาร,message broker
+  connection pool,สระการเชื่อมต่อ,connection pool
+  seed data,ข้อมูลเมล็ดพันธุ์,seed
+  API,ส่วนต่อประสานโปรแกรมประยุกต์,API
+  request,คำร้องขอ,request
+  response,การตอบสนอง,response
+  header,หัวกระดาษ,header
+  body,ร่างกาย,body
+  status code,รหัสสถานภาพ,status code
+  rate limit,ขีดจำกัดอัตรา,rate limit
+  token,เหรียญแทนเงิน,token
+  session,สมัยประชุม,session
+  cookie,ขนมคุกกี้,cookie
+  authentication,การพิสูจน์ตัวจริง,auth
+  authorization,การให้อำนาจ,authorization
+  middleware,เครื่องกลางภัณฑ์,middleware
+  callback,การโทรกลับ,callback
+  pagination,การแบ่งหน้ากระดาษ,pagination
+  frontend,ส่วนหน้าบ้านปลายสุด,frontend
+  backend,ส่วนหลังฉาก,backend
+  component,องค์ประกอบ,component
+  state,มลรัฐ,state
+  props,อุปกรณ์ประกอบฉาก,props
+  hook,ตะขอเกี่ยว,hook
+  render,การแสดงผลให้,render
+  layout,การวางผัง,layout
+  responsive,การตอบรับไว,responsive
+  modal,หน้าต่างภาวะ,modal
+  button,กระดุม,ปุ่ม
+  dropdown,รายการหล่นลง,dropdown
+  bundle,มัดรวมห่อ,bundle
+  lazy loading,การบรรทุกอย่างเกียจคร้าน,lazy load
+  framework,กรอบงาน,framework
+  library,ห้องสมุด,library
+  dependency,การพึ่งพิง,dependency
+  package,หีบห่อพัสดุ,package
+  bug,แมลง,bug
+  debug,กำจัดแมลง,debug
+  test case,กรณีทดสอบ,test case
+  unit test,การสอบหน่วย,unit test
+  integration test,การสอบบูรณาการ,integration test
+  regression,การถดถอย,regression
+  smoke test,การทดสอบควัน,smoke test
+  mock,ของล้อเลียน,mock
+  coverage,การครอบคลุมกรมธรรม์,coverage
+  flaky test,การทดสอบเป็นขุย,flaky test
+  edge case,กรณีขอบ,edge case
+  reproduce,สืบพันธุ์,reproduce
+  sprint,การวิ่งเต็มฝีเท้า,sprint
+  backlog,งานคั่งค้างสะสม,backlog
+  standup,การยืนขึ้น,standup
+  retrospective,การมองย้อนหลัง,retro
+  story point,แต้มเรื่องเล่า,story point
+  epic,มหากาพย์,epic
+  user story,เรื่องราวผู้ใช้,user story
+  blocker,ตัวขัดขวาง,blocker
+  deadline,เส้นตาย,deadline
+  scope,ขอบเขต,scope
+  stakeholder,ผู้มีส่วนได้ส่วนเสีย,stakeholder
+  requirement,ข้อกำหนดความต้องการ,requirement
+  estimate,การประมาณการ,estimate
+  vulnerability,ความเปราะบาง,ช่องโหว่
+  patch,แผ่นปะ,patch
+  exploit,การแสวงประโยชน์,exploit
+  encryption,การเข้ารหัสลับ,encrypt
+  hash,เนื้อสับ,hash
+  secret,ความลับ,secret
+  permission,การอนุญาต,permission
+  role,บทบาท,role
+  injection,การฉีดยา,injection
+  phishing,การตกปลาหลอกลวง,phishing
+  whitelist,บัญชีขาว,whitelist
+  audit,การตรวจเงินแผ่นดิน,audit
+  prompt,คำกระตุ้นเตือน,prompt
+  model,แบบจำลอง,model
+  inference,การอนุมาน,inference
+  embedding,การฝังตัว,embedding
+  fine-tuning,การปรับละเอียด,fine-tune
+  hallucination,อาการประสาทหลอน,hallucinate
+  context window,หน้าต่างบริบท,context window
+  agent,ตัวแทนนายหน้า,agent
+  vector database,ฐานข้อมูลเวกเตอร์ทิศทาง,vector database
+  guardrail,ราวกันตก,guardrail
+  benchmark,เกณฑ์เปรียบสมรรถนะ,benchmark
+  dataset,ชุดข้อมูล,dataset

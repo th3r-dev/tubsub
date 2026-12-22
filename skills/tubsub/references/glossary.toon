@@ -1,4 +1,4 @@
-terms[77]{en,dev,user,avoid,allow,note}:
+terms[122]{en,dev,user,avoid,allow,note}:
   ticket,ticket,เรื่องที่แจ้ง,ตั๋ว,ตั๋วเครื่องบิน|ตั๋วรถ|ตั๋วหนัง|ตั๋วคอนเสิร์ต|ตั๋วเงิน,Jira or GitHub work item
   issue,issue,ปัญหา,ประเด็นปัญหา,,GitHub issue or bug report
   bug,bug,ข้อผิดพลาด,แมลง|ข้อบกพร่องของโปรแกรม,,
@@ -12,7 +12,7 @@ terms[77]{en,dev,user,avoid,allow,note}:
   repository,repo,repo,คลังเก็บโค้ด|ที่เก็บข้อมูล|รีโพสิทอรี,,
   fork,fork,fork,ส้อม|แยกสาย,,
   deploy,deploy,ขึ้นระบบ,ปรับใช้|การปรับใช้|นำไปปรับใช้|ดีพลอย,,
-  release,release,เวอร์ชันใหม่,การเผยแพร่รุ่น|การปล่อยรุ่น,,
+  release,release,เวอร์ชันใหม่,การเผยแพร่รุ่น|การปล่อยรุ่น|การปลดปล่อย,,
   hotfix,hotfix,แก้ด่วน,โปรแกรมแก้ไขด่วน,,
   rollback,rollback,ย้อนกลับเวอร์ชัน,การม้วนกลับ|ม้วนกลับ,,
   build,build,build,การสร้างโปรแกรม,,CI build
@@ -28,10 +28,10 @@ terms[77]{en,dev,user,avoid,allow,note}:
   log,log,ประวัติการใช้งาน,บันทึกปูม|ปูม,,
   error,error,ข้อผิดพลาด,ความผิดพลาดร้ายแรง,,
   timeout,timeout,หมดเวลา,การหมดเวลารอคอย,,
-  cache,cache,cache,หน่วยความจำแคช,,
+  cache,cache,แคช,หน่วยความจำแคช,,
   query,query,ค้นหา,การสอบถาม|ควิรี|คิวรี,,database query
   schema,schema,โครงสร้างข้อมูล,สคีมา|เค้าร่าง|แผนผังข้อมูล,,
-  index,index,index,ดัชนีฐานข้อมูล,,database index
+  index,index,index,ดัชนีฐานข้อมูล|ดรรชนี,,database index
   payload,payload,ข้อมูลที่ส่ง,น้ำหนักบรรทุก|เพย์โหลด,,
   endpoint,endpoint,endpoint,จุดปลายทาง|จุดสิ้นสุด,,API endpoint
   token,token,token,,,auth or model token
@@ -67,8 +67,8 @@ terms[77]{en,dev,user,avoid,allow,note}:
   review,review,ตรวจ,ทบทวนโค้ด|การทบทวน,,code review
   test case,test case,เคสทดสอบ,,,formal documents may say กรณีทดสอบ
   mock,mock,ข้อมูลตัวอย่าง,ล้อเลียน|การจำลองล้อเลียน,,
-  sprint,sprint,รอบงาน,การวิ่งเร็ว|วิ่งระยะสั้น,,
-  backlog,backlog,งานค้าง,บันทึกงานค้างสะสม,,
+  sprint,sprint,รอบงาน,การวิ่งเร็ว|วิ่งระยะสั้น|การวิ่งเต็มฝีเท้า,,
+  backlog,backlog,งานค้าง,บันทึกงานค้างสะสม|งานคั่งค้างสะสม,,
   story,story,เรื่องที่ผู้ใช้ต้องการ,,,user story
   deadline,deadline,กำหนดส่ง,,,
   agent,agent,agent,,,AI agent
@@ -76,3 +76,48 @@ terms[77]{en,dev,user,avoid,allow,note}:
   prompt,prompt,คำสั่ง,คำกระตุ้น,,
   model,model,โมเดล,แบบจำลองภาษา,,AI model
   plugin,plugin,ปลั๊กอิน,ส่วนเสริมโปรแกรม|โปรแกรมเสริม,,
+  hook,hook,hook,ตะขอเกี่ยว|ตะขอ,ตะขอแขวน,git or React hook
+  webhook,webhook,webhook,ตะขอเว็บ,,
+  root cause,root cause,สาเหตุ,สาเหตุราก|รากเหง้าของปัญหา,,
+  benchmark,benchmark,ผลทดสอบความเร็ว,เกณฑ์เปรียบสมรรถนะ,,
+  primary key,primary key,primary key,กุญแจปฐมภูมิ|คีย์ปฐมภูมิ,,
+  foreign key,foreign key,foreign key,กุญแจต่างด้าว|กุญแจนอก,,
+  context window,context window,context window,หน้าต่างบริบท,,LLM
+  cherry-pick,cherry-pick,cherry-pick,เก็บเชอร์รี,,git
+  rebase,rebase,rebase,ตั้งฐานใหม่,,git
+  stash,stash,stash,ที่ซ่อนของ,,git
+  connection pool,connection pool,connection pool,สระการเชื่อมต่อ,,
+  seed data,seed data,ข้อมูลตั้งต้น,ข้อมูลเมล็ดพันธุ์,,
+  canary release,canary release,ทยอยเปิดใช้,การปล่อยนกขมิ้น|นกขมิ้น,,
+  hallucination,hallucination,ตอบผิดแบบมั่นใจ,อาการประสาทหลอน|ประสาทหลอน,,LLM
+  flaky test,flaky test,flaky test,การทดสอบเป็นขุย|เป็นขุย,,
+  sharding,sharding,sharding,เศษกระเบื้อง,,
+  standup,standup,ประชุมสั้นประจำวัน,การยืนขึ้น,,daily standup
+  middleware,middleware,middleware,เครื่องกลางภัณฑ์|ส่วนกลางภัณฑ์,,
+  environment variable,env var,env var,ตัวแปรสิ่งแวดล้อม,,
+  pagination,pagination,การแบ่งหน้า,การแบ่งหน้ากระดาษ,,
+  status code,status code,status code,รหัสสถานภาพ,,HTTP status
+  reproduce,reproduce,ทำให้เกิดซ้ำ,สืบพันธุ์,,reproduce a bug
+  message broker,message broker,message broker,นายหน้าสาร,,
+  props,props,props,อุปกรณ์ประกอบฉาก,,React props
+  backend,backend,ระบบหลังบ้าน,ส่วนหลังฉาก,,
+  downtime,downtime,ช่วงระบบปิด,เวลาตกต่ำ,,
+  migration,migration,ย้ายข้อมูล,การอพยพย้ายถิ่น|อพยพ,,
+  backup,backup,สำรองข้อมูล,การสำรองกำลัง,,
+  hash,hash,hash,เนื้อสับ,,
+  cookie,cookie,คุกกี้,ขนมคุกกี้,,browser cookie
+  button,ปุ่ม,ปุ่ม,กระดุม,กระดุมเสื้อ,UI button
+  audit,audit,ตรวจสอบ,การตรวจเงินแผ่นดิน,,
+  restore,restore,กู้คืน,บูรณปฏิสังขรณ์,,
+  epic,epic,epic,มหากาพย์,,agile epic
+  coverage,coverage,coverage,การครอบคลุมกรมธรรม์,,test coverage
+  orchestration,orchestration,orchestration,เรียบเรียงวงดนตรี,,
+  clone,clone,clone,โคลนสิ่งมีชีวิต,,git clone
+  integration test,integration test,integration test,การสอบบูรณาการ,,
+  modal,modal,หน้าต่างป๊อปอัป,หน้าต่างภาวะ,,
+  throughput,throughput,throughput,ปริมาณงานผ่าน,,
+  stage,stage,stage,เวทีการแสดง,,pipeline stage
+  blocker,blocker,ติดปัญหา,ตัวขัดขวาง,,
+  user story,user story,เรื่องที่ผู้ใช้ต้องการ,เรื่องราวผู้ใช้,,
+  authentication,auth,ยืนยันตัวตน,การพิสูจน์ตัวจริง,,
+  log file,log,ประวัติการใช้งาน,ท่อนซุง,,

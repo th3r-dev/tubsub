@@ -1,0 +1,33 @@
+{
+  "skill_name": "tubsub",
+  "evals": [
+    {
+      "id": 1,
+      "name": "ticket-en-to-th-dev",
+      "prompt": "Translate this Jira ticket into Thai for our dev team.\n\nTitle: Firewall rule blocks payment webhook after deploy\n\nAfter yesterday's deploy to production, the new firewall rule drops incoming webhooks from the payment gateway, so 37 orders are stuck in PENDING. The rule was tested on staging, but staging uses a different IP allowlist. Please create a branch from dev, update the rule to allow the gateway's IP range, add a test case, and open a pull request. Merge only after review. Do not rollback the whole release.",
+      "expected_output": "Short Thai ticket; rule/deploy/branch/merge/PR kept in Latin; 37 orders, PENDING, staging, dev, do-not-rollback kept.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "maintenance-notice-en-to-th-user",
+      "prompt": "Translate this notice into Thai for the customers who use our web app (they are not IT people).\n\nWe will deploy a new release on Saturday, 9 January 2027, from 22:00 to 23:00. During this time you will not be able to log in. After the update, please refresh your browser. If the dashboard does not load, clear your browser cache. Your data will not be affected.",
+      "expected_output": "Plain Thai for end users, date and times kept, no deploy jargon, says data is safe.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "stiff-thai-rewrite",
+      "prompt": "ช่วยเขียนย่อหน้านี้ใหม่ให้อ่านง่ายและสั้นลง ให้ทีม dev อ่าน\n\nในส่วนของระบบรายงาน การที่ระบบทำงานช้านั้นเกิดจากการที่ควิรีดึงระเบียนทั้งหมดจำนวน 1.2 ล้านระเบียนจากฐานข้อมูลโดยไม่ได้ใช้ดัชนี. ซึ่งทีมได้ทำการวิเคราะห์แล้วพบว่าการเพิ่มดัชนีที่คอลัมน์ created_at จะช่วยลดเวลาได้อย่างมหาศาล. ดังนั้นจึงขอเสนอให้ทำการปรับใช้การเปลี่ยนแปลงนี้ในสภาพแวดล้อมการผลิตในวันศุกร์ที่ 15 มกราคม ซึ่งเป็นช่วงที่มีผู้ใช้งานน้อย. โดยสรุปแล้วการเปลี่ยนแปลงนี้มีความสำคัญเป็นอย่างยิ่ง.",
+      "expected_output": "Shorter Thai, no stock phrases, query/record/index/deploy/production as devs say them, 1.2 million, created_at and Friday 15 January kept.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "pr-description-en",
+      "prompt": "Write the description for this pull request in English.\n\nChanges: token validation was copied in three controllers (orders, payments, refunds); it now lives in one auth middleware. Fixes a bug where an expired token was still accepted by the refunds endpoint (issue #212). Adds 4 tests for expired, missing, malformed and valid tokens. No API changes.",
+      "expected_output": "Short plain PR description: what moved, the #212 fix, 4 tests, no API changes.",
+      "files": []
+    }
+  ]
+}

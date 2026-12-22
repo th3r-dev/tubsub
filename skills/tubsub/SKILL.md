@@ -125,8 +125,15 @@ your browser."
 - Before: `This PR introduces a comprehensive refactor of the authentication module — not only improving maintainability but also enhancing security, ensuring a seamless experience.`
 - tubsub: "Moves the token checks into one function. Fixes the expired-token bypass (#42)."
 
+## Related skills
+
+- [thai-mock-naming](../thai-mock-naming/SKILL.md), in this repo: when the text names a made-up Thai person or
+  company (a demo, a manual, seed data, a screenshot), use its marker names (`ทดสอบ นามสมมุติ`), never a real-looking
+  name.
+- [kien-thai](https://github.com/chakrit/kien-thai): long Thai prose.
+- [humanizer](https://github.com/blader/humanizer): long English prose.
+
 ## Credits
 
 Thai rules adapted from [kien-thai](https://github.com/chakrit/kien-thai) by Chakrit Wichian. English rules
-adapted from [humanizer](https://github.com/blader/humanizer) by Siqi Chen. Both are MIT licensed. For long Thai
-prose (blog posts, marketing, essays), use kien-thai itself. tubsub covers short work text.
+adapted from [humanizer](https://github.com/blader/humanizer) by Siqi Chen. Both are MIT licensed.

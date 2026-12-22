@@ -18,7 +18,7 @@ BASE_GLOSSARY = Path(__file__).resolve().parent.parent / "references" / "glossar
 PROJECT_GLOSSARY = ".tubsub.toon"
 
 THAI_CHAR = re.compile(r"[\u0E00-\u0E7F]")
-THAI_PERIOD = re.compile(r"(?<=[\u0E01-\u0E5B])\.\s+(?=[\u0E01-\u0E5B])")
+THAI_PERIOD = re.compile(r"(\S+)\.\s+(?=[\u0E01-\u0E5B])")
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 URL = re.compile(r"https?://\S+")
 EN_WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’-]*")
@@ -181,6 +181,12 @@ def paragraphs(masked):
         yield start, " ".join(block)
 
 
+def is_sentence_period(word):
+    """A period after a Thai word ends a sentence; after an abbreviation (น. พ.ศ. มี.ค.) it doesn't."""
+    thai = THAI_CHAR.findall(word)
+    return bool(thai) and "." not in word and len(thai) > 2 and THAI_CHAR.match(word[-1]) is not None
+
+
 def thai_ratio(text):
     letters = [c for c in text if not c.isspace()]
     return len(THAI_CHAR.findall(text)) / len(letters) if letters else 0.0
@@ -199,7 +205,7 @@ def check_text(text, glossary):
                 found.append((number, "error", "term", "%s -> %s" % (word, hint)))
         for phrase in forbidden_hits(line):
             found.append((number, "error", "phrase", "%s: cut it or say it plainly" % phrase))
-        if THAI_PERIOD.search(line):
+        if any(is_sentence_period(m.group(1)) for m in THAI_PERIOD.finditer(line)):
             found.append((number, "warn", "period", "Thai period mid-paragraph: let a space end the sentence"))
         if "\u2014" in line:
             found.append((number, "warn", "dash", "em dash: use a comma, a colon or two sentences"))
@@ -238,6 +244,8 @@ def selftest():
         ("ดูรายการที่มีสถานะ Completed เท่านั้น", set()),
         ("เอกสารกรณีทดสอบระบบ", set()),
         ("ระบบทำงานเร็วขึ้น. ใช้ memory น้อยลง", {"period"}),
+        ("เวลา 22:00 น. ช่วงนี้ใช้ไม่ได้", set()),
+        ("ปี พ.ศ. 2570 เดือน มี.ค. นี้", set()),
         ("We delve into the code.", {"ai-word"}),
         ("Fix it now \u2014 today.", {"dash"}),
         ("ก" * 400, {"length"}),

@@ -1,0 +1,470 @@
+{
+  "metadata": {
+    "skill_name": "tubsub",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-22T18:50:42Z",
+    "evals_run": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 12.5,
+        "tokens": 68385,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "checker: 0 errors (no avoided term, no stock phrase)",
+          "passed": true,
+          "evidence": "0 errors"
+        },
+        {
+          "text": "checker: 0 warnings",
+          "passed": true,
+          "evidence": "0 warnings"
+        },
+        {
+          "text": "rule stays in Latin script, never \u0e01\u0e0e",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "keeps 37 orders and PENDING",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "keeps staging and the dev branch",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "keeps do-not-rollback",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "deploy, merge and branch stay in Latin script",
+          "passed": true,
+          "evidence": "output.md"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 19.5,
+        "tokens": 69109,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "checker: 0 errors (no avoided term, no stock phrase)",
+          "passed": true,
+          "evidence": "0 errors"
+        },
+        {
+          "text": "checker: 0 warnings",
+          "passed": true,
+          "evidence": "0 warnings"
+        },
+        {
+          "text": "keeps date and times",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "says users can't log in with the Thai UI word",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "no deploy/release jargon for end users",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "says data is safe",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "under 300 characters",
+          "passed": true,
+          "evidence": "output.md"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 14.7,
+        "tokens": 68842,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "checker: 0 errors (no avoided term, no stock phrase)",
+          "passed": true,
+          "evidence": "0 errors"
+        },
+        {
+          "text": "checker: 0 warnings",
+          "passed": true,
+          "evidence": "0 warnings"
+        },
+        {
+          "text": "keeps 1.2 million, created_at and 15 January",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "query, record, index, deploy and production as devs say them",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "no stock phrase left (\u0e43\u0e19\u0e2a\u0e48\u0e27\u0e19\u0e02\u0e2d\u0e07, \u0e01\u0e32\u0e23\u0e17\u0e35\u0e48\u2026\u0e19\u0e31\u0e49\u0e19, \u0e17\u0e33\u0e01\u0e32\u0e23, \u0e21\u0e35\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e33\u0e04\u0e31\u0e0d, \u0e42\u0e14\u0e22\u0e2a\u0e23\u0e38\u0e1b\u0e41\u0e25\u0e49\u0e27)",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "under 60% of the source length",
+          "passed": true,
+          "evidence": "output.md"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 11.8,
+        "tokens": 64613,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "checker: 0 errors (no avoided term, no stock phrase)",
+          "passed": true,
+          "evidence": "0 errors"
+        },
+        {
+          "text": "checker: 0 warnings",
+          "passed": true,
+          "evidence": "0 warnings"
+        },
+        {
+          "text": "names issue #212",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "says 4 tests",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "says no API changes",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "under 90 words",
+          "passed": true,
+          "evidence": "output.md"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.714,
+        "passed": 5,
+        "failed": 2,
+        "total": 7,
+        "time_seconds": 9.5,
+        "tokens": 61335,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "checker: 0 errors (no avoided term, no stock phrase)",
+          "passed": false,
+          "evidence": "\u0e01\u0e0e -> rule (end users: \u0e40\u0e07\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e02); \u0e01\u0e0e -> rule (end users: \u0e40\u0e07\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e02); \u0e01\u0e0e -> rule (end users: \u0e40\u0e07\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e02); \u0e01\u0e0e -> rule (end users: \u0e40\u0e07\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e02)"
+        },
+        {
+          "text": "checker: 0 warnings",
+          "passed": true,
+          "evidence": "0 warnings"
+        },
+        {
+          "text": "rule stays in Latin script, never \u0e01\u0e0e",
+          "passed": false,
+          "evidence": "output.md: not met"
+        },
+        {
+          "text": "keeps 37 orders and PENDING",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "keeps staging and the dev branch",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "keeps do-not-rollback",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "deploy, merge and branch stay in Latin script",
+          "passed": true,
+          "evidence": "output.md"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.857,
+        "passed": 6,
+        "failed": 1,
+        "total": 7,
+        "time_seconds": 10.9,
+        "tokens": 61550,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "checker: 0 errors (no avoided term, no stock phrase)",
+          "passed": true,
+          "evidence": "0 errors"
+        },
+        {
+          "text": "checker: 0 warnings",
+          "passed": true,
+          "evidence": "0 warnings"
+        },
+        {
+          "text": "keeps date and times",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "says users can't log in with the Thai UI word",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "no deploy/release jargon for end users",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "says data is safe",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "under 300 characters",
+          "passed": false,
+          "evidence": "output.md: not met"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.833,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 9.7,
+        "tokens": 61557,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "checker: 0 errors (no avoided term, no stock phrase)",
+          "passed": true,
+          "evidence": "0 errors"
+        },
+        {
+          "text": "checker: 0 warnings",
+          "passed": true,
+          "evidence": "0 warnings"
+        },
+        {
+          "text": "keeps 1.2 million, created_at and 15 January",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "query, record, index, deploy and production as devs say them",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "no stock phrase left (\u0e43\u0e19\u0e2a\u0e48\u0e27\u0e19\u0e02\u0e2d\u0e07, \u0e01\u0e32\u0e23\u0e17\u0e35\u0e48\u2026\u0e19\u0e31\u0e49\u0e19, \u0e17\u0e33\u0e01\u0e32\u0e23, \u0e21\u0e35\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e33\u0e04\u0e31\u0e0d, \u0e42\u0e14\u0e22\u0e2a\u0e23\u0e38\u0e1b\u0e41\u0e25\u0e49\u0e27)",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "under 60% of the source length",
+          "passed": false,
+          "evidence": "output.md: not met"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 8.0,
+        "tokens": 60925,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "checker: 0 errors (no avoided term, no stock phrase)",
+          "passed": true,
+          "evidence": "0 errors"
+        },
+        {
+          "text": "checker: 0 warnings",
+          "passed": true,
+          "evidence": "0 warnings"
+        },
+        {
+          "text": "names issue #212",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "says 4 tests",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "says no API changes",
+          "passed": true,
+          "evidence": "output.md"
+        },
+        {
+          "text": "under 90 words",
+          "passed": true,
+          "evidence": "output.md"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 14.625,
+        "stddev": 3.4769,
+        "min": 11.8,
+        "max": 19.5
+      },
+      "tokens": {
+        "mean": 67737.25,
+        "stddev": 2104.1775,
+        "min": 64613,
+        "max": 69109
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.851,
+        "stddev": 0.1174,
+        "min": 0.714,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 9.525,
+        "stddev": 1.1899,
+        "min": 8.0,
+        "max": 10.9
+      },
+      "tokens": {
+        "mean": 61341.75,
+        "stddev": 296.3257,
+        "min": 60925,
+        "max": 61557
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.15",
+      "time_seconds": "+5.1",
+      "tokens": "+6396"
+    }
+  },
+  "notes": []
+}

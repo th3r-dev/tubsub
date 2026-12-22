@@ -14,3 +14,5 @@ jobs:
       - run: "uv run --no-project --python ${{ matrix.python }} python skills/tubsub/scripts/tubsub_check.py --selftest"
       - run: "uv run --no-project --python ${{ matrix.python }} python scripts/check_manifests.py"
       - run: "uv run --no-project --python ${{ matrix.python }} python skills/tubsub/scripts/tubsub_check.py README.md skills/tubsub/SKILL.md AGENTS.md"
+      - working-directory: skills/thai-mock-naming
+        run: "uv venv --python ${{ matrix.python }} && uv pip install --no-build pytest==8.3.5 && uv run --no-project python -m pytest -q"
