@@ -32,7 +32,7 @@ CONNECTORS = ("ซึ่ง", "ดังนั้น")
 
 EMOJI_MARKERS = {"\u2705": "done", "\u26a0": "watch out", "\u274c": "failed or blocked", "\u2753": "needs an answer", "\U0001f449": "next step or ask"}
 EMOJI = re.compile("[\U0001f000-\U0001faff\u2600-\u27bf\u2b00-\u2bff]\ufe0f?")
-LINE_START = re.compile(r"^\s*(?:#+\s*|[-*+]\s+|\d+[.)]\s+|>\s*)?(?:\*\*)?")
+LINE_START = re.compile(r"^\s*(?:#+|[-*+>]|\d+[.)])?\s*(?:\*\*)?")
 
 FORBIDDEN_TH = [
     ("ในยุคปัจจุบัน", ""),
@@ -221,40 +221,44 @@ def emoji_hits(line):
     return found
 
 
+def term_hint(row):
+    use = row.get("dev") or row["en"]
+    user = row.get("user")
+    return use if not user or user == use else "%s (end users: %s)" % (use, user)
+
+
+def line_findings(line, glossary, emoji):
+    """(level, rule, message) for one masked line."""
+    found = [("error", "term", "%s -> %s" % (word, term_hint(row))) for row in glossary for word in avoid_hits(line, row)]
+    found += [("error", "phrase", "%s: cut it or say it plainly" % phrase) for phrase in forbidden_hits(line)]
+    if any(is_sentence_period(m.group(1)) for m in THAI_PERIOD.finditer(line)):
+        found.append(("warn", "period", "Thai period mid-paragraph: let a space end the sentence"))
+    if "\u2014" in line:
+        found.append(("warn", "dash", "em dash: use a comma, a colon or two sentences"))
+    found += [("warn", "ai-word", "%s: use a plain word" % word) for word in AI_WORDS_RE.findall(line)]
+    if emoji:
+        found += [("warn", "emoji", message) for message in emoji_hits(line)]
+    return found
+
+
+def paragraph_findings(para):
+    """(level, rule, message) for one paragraph: length, and repeated connectors in Thai."""
+    if thai_ratio(para) < 0.2:
+        lengths = (len(EN_WORD.findall(s)) for s in re.split(r"(?<=[.!?])[*_)\"'`]*\s+", para))
+        return [("warn", "length", "English sentence of %d words: split it" % n) for n in lengths if n > EN_SENTENCE_LIMIT]
+    found = []
+    if len(para) > THAI_PARAGRAPH_LIMIT:
+        found.append(("warn", "length", "Thai paragraph of %d characters: cut or split" % len(para)))
+    counts = ((c, para.count(c)) for c in CONNECTORS)
+    found += [("warn", "connector", "%s %d times in one paragraph" % (c, n)) for c, n in counts if n > 1]
+    return found
+
+
 def check_text(text, glossary, emoji=False):
     """Return [(line, level, rule, message)] for one document."""
-    found = []
     masked = mask_lines(text)
-    for number, line in enumerate(masked, 1):
-        for row in glossary:
-            for word in avoid_hits(line, row):
-                use = row.get("dev") or row["en"]
-                user = row.get("user")
-                hint = use if not user or user == use else "%s (end users: %s)" % (use, user)
-                found.append((number, "error", "term", "%s -> %s" % (word, hint)))
-        for phrase in forbidden_hits(line):
-            found.append((number, "error", "phrase", "%s: cut it or say it plainly" % phrase))
-        if any(is_sentence_period(m.group(1)) for m in THAI_PERIOD.finditer(line)):
-            found.append((number, "warn", "period", "Thai period mid-paragraph: let a space end the sentence"))
-        if "\u2014" in line:
-            found.append((number, "warn", "dash", "em dash: use a comma, a colon or two sentences"))
-        for word in AI_WORDS_RE.findall(line):
-            found.append((number, "warn", "ai-word", "%s: use a plain word" % word))
-        if emoji:
-            for message in emoji_hits(line):
-                found.append((number, "warn", "emoji", message))
-    for number, para in paragraphs(masked):
-        if thai_ratio(para) >= 0.2:
-            if len(para) > THAI_PARAGRAPH_LIMIT:
-                found.append((number, "warn", "length", "Thai paragraph of %d characters: cut or split" % len(para)))
-            for connector in CONNECTORS:
-                if para.count(connector) > 1:
-                    found.append((number, "warn", "connector", "%s %d times in one paragraph" % (connector, para.count(connector))))
-        else:
-            for sentence in re.split(r"(?<=[.!?])[*_)\"'`]*\s+", para):
-                words = len(EN_WORD.findall(sentence))
-                if words > EN_SENTENCE_LIMIT:
-                    found.append((number, "warn", "length", "English sentence of %d words: split it" % words))
+    found = [(n,) + f for n, line in enumerate(masked, 1) for f in line_findings(line, glossary, emoji)]
+    found += [(n,) + f for n, para in paragraphs(masked) for f in paragraph_findings(para)]
     return sorted(found)
 
 

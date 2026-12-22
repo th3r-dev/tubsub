@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score Thai translations of the chat message against the message a person wrote.
 
-Usage: grade.py HUMAN OUTPUT...   [--selftest]
+Usage: grade.py [--selftest]   (grades the runs in this folder)
 Prints a TOON table: work terms kept as the team says them, dictionary forms used,
 facts kept, emoji markers and other emoji, length, and checker errors.
 """
@@ -10,7 +10,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-CHECKER = Path(__file__).resolve().parents[3] / "skills" / "tubsub" / "scripts" / "tubsub_check.py"
+HERE = Path(__file__).resolve().parent
+CHECKER = HERE.parents[2] / "skills" / "tubsub" / "scripts" / "tubsub_check.py"
+RUNS = ["human", "without_skill", "with_skill", "with_skill_emoji"]
 
 TEAM_TERMS = [
     "server", "Master Task", "transaction", "prod", "dump", "POC", "auto", "checklist", "SQL", "md5",
@@ -63,16 +65,13 @@ def selftest():
 def main(argv):
     if "--selftest" in argv:
         return selftest()
-    if len(argv) < 2:
-        print(__doc__)
-        return 2
-    print("runs[%d]{run,terms,dictionary,facts,markers,other_emoji,chars,errors,warnings}:" % len(argv))
-    for name in argv:
-        path = Path(name)
+    print("runs[%d]{run,terms,dictionary,facts,markers,other_emoji,chars,errors,warnings}:" % len(RUNS))
+    for run in RUNS:
+        path = HERE / (run + ".md")
         s = score(path.read_text(encoding="utf-8"))
         errors, warnings = checker_errors(path)
         print("  %s,%d/%d,%d,%d/%d,%d,%d,%d,%d,%d" % (
-            path.stem, s["terms"], len(TEAM_TERMS), s["dictionary"], s["facts"], len(FACTS),
+            run, s["terms"], len(TEAM_TERMS), s["dictionary"], s["facts"], len(FACTS),
             s["markers"], s["other_emoji"], s["chars"], errors, warnings))
     return 0
 

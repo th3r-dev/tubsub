@@ -35,7 +35,7 @@ Each output is in this folder: [`without_skill.md`](without_skill.md), [`with_sk
 
 ```bash
 cd docs/bench/chat-message
-uv run --no-project python grade.py human.md without_skill.md with_skill.md with_skill_emoji.md
+uv run --no-project python grade.py
 ```
 
 `grade.py` counts the 25 work terms the human kept in English, 15 dictionary forms, and 18 facts (times, counts,
