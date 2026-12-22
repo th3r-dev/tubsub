@@ -17,7 +17,7 @@ short, and only what the reader needs goes in.
 ## What's inside
 
 - `skills/tubsub/SKILL.md`: the rules. Who reads it, say less, pick each word, Thai and English sentences.
-- `skills/tubsub/references/glossary.toon`: 122 work terms, each with the word for developers, the word for end
+- `skills/tubsub/references/glossary.toon`: 123 work terms, each with the word for developers, the word for end
   users, and the words to avoid.
 - `skills/thai-mock-naming/`: made-up Thai people and companies that are obviously fake on sight (`ทดสอบ นามสมมุติ`),
   with a name generator and a linter for real-looking mock names. Moved here from th3-skills.

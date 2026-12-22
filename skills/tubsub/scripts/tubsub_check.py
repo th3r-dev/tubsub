@@ -253,6 +253,7 @@ def selftest():
         ("ซึ่งระบบ ซึ่งทีม", {"connector"}),
         ("---\ndescription: ตั๋ว\n---\nเปิด ticket", set()),
         ("อัพเดทเวอร์ชันแล้ว", {"term"}),
+        ("เคาะแล้ว (เจ้าของงาน)", {"term"}),
     ]
     failed = 0
     for text, expected in cases:

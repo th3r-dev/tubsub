@@ -59,6 +59,8 @@ word everyone uses (ไฟล์, ฐานข้อมูล, คอลัม�
 
 - One term, one form, for the whole document. Don't write `deploy` in one line and `ดีพลอย` in the next.
 - Thai-script loanwords follow Royal Institute spelling: อัปเดต, อัปโหลด, ลิงก์, แอป, เซิร์ฟเวอร์.
+- **People: say who.** Write the person's name, or a role the reader knows (PM, ลูกค้า, ทีม QA). Never a calque
+  of "the owner" or "the user", such as `เจ้าของงาน`. A reader on Jira can't tell who that is.
 - Context still wins: `ตั๋ว` is right for a flight, `กฎ` is right for a law. The glossary's `allow` column lists them.
 
 **Project words.** A project can fix its own terms in a `.tubsub.toon` at its root, in the same format. A row
