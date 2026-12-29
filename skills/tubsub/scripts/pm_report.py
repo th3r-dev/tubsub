@@ -8,6 +8,7 @@ a number not followed by a bullet list (an outcome like 60 รายการ) i
 Usage: pm_report.py FILE... | -   [--selftest]
 """
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -74,8 +75,20 @@ def selftest():
         if got != expected:
             failed += 1
             print("FAIL %r: expected %d, got %d" % (text[:30], expected, got))
-    print("selftest: %d/%d passed" % (len(cases) - failed, len(cases)))
+    if inside_cwd("report.md") != os.path.join(os.path.realpath(os.getcwd()), "report.md"):
+        failed += 1
+        print("FAIL inside_cwd keeps a local path")
+    if inside_cwd(os.path.join("..", "..", "etc", "passwd")) is not None:
+        failed += 1
+        print("FAIL inside_cwd rejects a path that escapes the working directory")
+    print("selftest: %d/%d passed" % (len(cases) + 2 - failed, len(cases) + 2))
     return 1 if failed else 0
+
+
+def inside_cwd(path):
+    base = os.path.realpath(os.getcwd())
+    full = os.path.realpath(path)
+    return full if full == base or full.startswith(base + os.sep) else None
 
 
 def main(argv=None):
@@ -89,7 +102,14 @@ def main(argv=None):
         parser.error("give a file, or - for stdin")
     total = 0
     for name in args.paths:
-        text = sys.stdin.read() if name == "-" else Path(name).read_text(encoding="utf-8")  # NOSONAR
+        if name == "-":
+            text = sys.stdin.read()
+        else:
+            safe = inside_cwd(name)
+            if not safe:
+                print("%s: outside the working directory, skipped" % name, file=sys.stderr)
+                continue
+            text = Path(safe).read_text(encoding="utf-8")
         for number, message in check_text(text):
             total += 1
             print("%s:%d: %s" % (name, number, message))
