@@ -1,4 +1,4 @@
-terms[123]{en,dev,user,avoid,allow,note}:
+terms[134]{en,dev,user,avoid,allow,note}:
   ticket,ticket,เรื่องที่แจ้ง,ตั๋ว,ตั๋วเครื่องบิน|ตั๋วรถ|ตั๋วหนัง|ตั๋วคอนเสิร์ต|ตั๋วเงิน,Jira or GitHub work item
   issue,issue,ปัญหา,ประเด็นปัญหา,,GitHub issue or bug report
   bug,bug,ข้อผิดพลาด,แมลง|ข้อบกพร่องของโปรแกรม,,
@@ -13,6 +13,17 @@ terms[123]{en,dev,user,avoid,allow,note}:
   fork,fork,fork,ส้อม|แยกสาย,,
   deploy,deploy,ขึ้นระบบ,ปรับใช้|การปรับใช้|นำไปปรับใช้|ดีพลอย,,
   release,release,เวอร์ชันใหม่,การเผยแพร่รุ่น|การปล่อยรุ่น|การปลดปล่อย,,
+  version,เวอร์ชัน,เวอร์ชัน,เวอร์ชั่น|รุ่นโค้ด|รุ่นของโค้ด|รุ่นซอฟต์แวร์|รุ่นที่ deploy|รุ่นที่ build,,a number people see (v1.4.2); a hash like c3e2c87 is a commit; รุ่น is for a hardware model
+  upgrade,อัปเกรด,อัปเกรด,อัพเกรด|ปรับรุ่น,,Royal Institute spelling
+  tag,tag,เวอร์ชัน,,,git or image tag
+  image,image,image,ภาพคอนเทนเนอร์,,container image
+  artifact,artifact,ไฟล์ติดตั้ง,โบราณวัตถุ,,build output
+  dependency,dependency,ส่วนประกอบที่ระบบใช้,การพึ่งพิง|สิ่งที่ต้องพึ่งพา,,package or service the code needs
+  patch,patch,ตัวแก้ไข,แผ่นปะ|โปรแกรมปะแก้,,
+  regression,regression,ของเดิมที่กลับมาเสีย,การทดสอบการถดถอย|การทดสอบถดถอย,,something that worked before and broke
+  edge case,edge case,กรณีพิเศษ,กรณีขอบ|เคสขอบ,,
+  breaking change,breaking change,เปลี่ยนแล้วของเดิมใช้ไม่ได้,การเปลี่ยนแปลงที่ทำลาย,,
+  placeholder,placeholder,ข้อความตัวอย่าง,ตัวยึดตำแหน่ง,,
   hotfix,hotfix,แก้ด่วน,โปรแกรมแก้ไขด่วน,,
   rollback,rollback,ย้อนกลับเวอร์ชัน,การม้วนกลับ|ม้วนกลับ,,
   build,build,build,การสร้างโปรแกรม,,CI build
