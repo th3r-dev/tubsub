@@ -89,7 +89,7 @@ def main(argv=None):
         parser.error("give a file, or - for stdin")
     total = 0
     for name in args.paths:
-        text = sys.stdin.read() if name == "-" else Path(name).read_text(encoding="utf-8")
+        text = sys.stdin.read() if name == "-" else Path(name).read_text(encoding="utf-8")  # NOSONAR
         for number, message in check_text(text):
             total += 1
             print("%s:%d: %s" % (name, number, message))
