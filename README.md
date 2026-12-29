@@ -21,6 +21,9 @@ short, and only what the reader needs goes in.
   users, and the words to avoid.
 - `skills/tubsub/scripts/tubsub_research.py`: look up how people actually write a term in your own text or on
   web pages, learn the glossary card, and save the word you pick to `.tubsub.toon`.
+- `skills/tubsub/references/pm-report.md` and `skills/tubsub/scripts/pm_report.py`: turn a detailed dev update
+  into a compact PM report (one line per deliverable with a state, counts that reconcile); the checker flags a
+  task count that does not match its bullets.
 - `skills/tubsub/references/council.md` and `agents/wording-advisor.md`: a wording council of five readers for text
   that leaves the team.
 - Emoji mode (off by default): ✅ ⚠️ ❌ ❓ 👉 as status markers in chat and ticket comments. See `SKILL.md` section 8.

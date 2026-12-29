@@ -14,6 +14,7 @@ jobs:
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6
       - run: "uv run --no-project --python ${{ matrix.python }} python skills/tubsub/scripts/tubsub_check.py --selftest"
       - run: "uv run --no-project --python ${{ matrix.python }} python skills/tubsub/scripts/tubsub_research.py --selftest"
+      - run: "uv run --no-project --python ${{ matrix.python }} python skills/tubsub/scripts/pm_report.py --selftest"
       - run: "uv run --no-project --python ${{ matrix.python }} python scripts/release.py check"
       - run: "uv run --no-project --python ${{ matrix.python }} python scripts/release.py --selftest"
       - run: "uv run --no-project --python ${{ matrix.python }} python docs/bench/chat-message/grade.py --selftest"

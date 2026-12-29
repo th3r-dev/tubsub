@@ -31,8 +31,12 @@ Decide first. It picks the word for every term.
 |---|---|---|
 | **dev**: the team | ticket, PR, commit, review, chat, internal doc | as the team says them: mostly English (`ticket`, `deploy`, `merge`) |
 | **user**: not IT | UI string, manual, notice, customer email | plain Thai that needs no IT knowledge (`เรื่องที่แจ้ง`, `ขึ้นระบบ`, `เข้าสู่ระบบ`) |
+| **pm**: tracks deliverables and dates | a status update, a progress report, a line for a steering meeting | the user words, fewer of them; name the deliverable, not the task |
 
 Words that appear on a screen are copied exactly as the screen shows them, even when this file would pick another.
+
+A **PM** report is its own shape, not a shorter dev report: one line per deliverable with a state (`เสร็จแล้ว`,
+`90% เหลือ ...`), counts that reconcile, no deploy or test detail. See [`references/pm-report.md`](references/pm-report.md).
 
 ## 2. Say less
 
