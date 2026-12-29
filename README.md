@@ -17,7 +17,7 @@ short, and only what the reader needs goes in.
 ## What's inside
 
 - `skills/tubsub/SKILL.md`: the rules. Who reads it, say less, pick each word, Thai and English sentences.
-- `skills/tubsub/references/glossary.toon`: 123 work terms, each with the word for developers, the word for end
+- `skills/tubsub/references/glossary.toon`: 134 work terms, each with the word for developers, the word for end
   users, and the words to avoid.
 - `skills/tubsub/scripts/tubsub_research.py`: look up how people actually write a term in your own text or on
   web pages, learn the glossary card, and save the word you pick to `.tubsub.toon`.

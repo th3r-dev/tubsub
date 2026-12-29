@@ -17,6 +17,12 @@ Say less, in the words the reader already uses. Most bad Thai from an agent has 
 into a word nobody on the team says: ticket as `ตั๋ว`, rule as `กฎ`, deploy as `ปรับใช้`. The other is too much text.
 Fix those two and most of the rest follows.
 
+## 0. Output language
+
+Write in the reader's language, and keep the whole message in one language. English by default, including when the request is in broken or mixed English, or when an open-weight model is answering (open-weight models often slip into Chinese). Switch everything to Thai or Chinese only when the user writes in it or asks for it. A report that drifts into another language mid-task is a bug: translate it back to the active language. The three languages are English (`en`), Thai (`th`) and Chinese (`zh`).
+
+Guard it with the checker: `tubsub_check.py --lang en draft.md` flags any paragraph in another language.
+
 ## 1. Who reads it
 
 Decide first. It picks the word for every term.
@@ -60,9 +66,15 @@ word everyone uses (ไฟล์, ฐานข้อมูล, คอลัม�
 | record | record | รายการ | `ระเบียน` |
 | library | library | library | `ห้องสมุดโค้ด` |
 | update | อัปเดต | อัปเดต | `อัพเดท` |
+| version | เวอร์ชัน | เวอร์ชัน | `รุ่น` (a hardware model) |
 
 - One term, one form, for the whole document. Don't write `deploy` in one line and `ดีพลอย` in the next.
 - Thai-script loanwords follow Royal Institute spelling: อัปเดต, อัปโหลด, ลิงก์, แอป, เซิร์ฟเวอร์.
+- **Name the exact thing.** `1.4.2` is a version, `c3e2c87` is a commit, `web-api:1.4.2` is an image. Write
+  `web-api commit c3e2c87`, not a general word the reader has to decode.
+- **Never explain a word you picked.** If the text needs "`รุ่น` here means version", `รุ่น` is the wrong word.
+  Write `เวอร์ชัน` and delete the explanation. This holds in English too. Explain a term only when the reader must
+  learn it, because it is on their screen or they will meet it again.
 - **People: leave them out by default.** A ticket comment or a commit already shows who wrote it, so `เคาะแล้ว 22 พ.ย.`
   says enough. Never write `เจ้าของงาน` or another calque of "the owner". When it matters who else decided,
   write their name or a role the reader knows (PM, ลูกค้า).
@@ -118,7 +130,8 @@ From humanizer, the habits that make English read machine-made:
 
 ## 6. Check it
 
-The checker flags avoided terms and banned phrases as errors. It flags long text, periods mid-paragraph, dashes and
+The checker flags avoided terms, banned phrases and `รุ่น` next to a version number or commit hash as errors. It
+flags a word that has to be explained ("here means", `ในที่นี้หมายถึง`), long text, periods mid-paragraph, dashes and
 AI-tell words as warnings. Code, backticks and URLs are skipped. It is stdlib-only Python 3.8+:
 
 ```bash

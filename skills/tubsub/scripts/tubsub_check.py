@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Flag Thai and English prose that a Thai team would stumble on.
 
-Errors: a work term in a word nobody on the team says (ticket as ตั๋ว, rule as กฎ),
-and Thai stock phrases that mark machine writing. Warnings: periods mid-paragraph in Thai,
+Errors: a work term in a word nobody on the team says (ticket as ตั๋ว, rule as กฎ), รุ่น next to a
+version number or commit hash, and Thai stock phrases that mark machine writing. Warnings: a word the
+text has to explain ("here means"), periods mid-paragraph in Thai,
 long Thai paragraphs, long English sentences, em dashes, English AI-tell words.
 In emoji mode, also any emoji outside the five markers, or not at the start of a line.
 
-Usage: tubsub_check.py FILE... | -   [--glossary FILE] [--emoji] [--strict] [--quiet] [--selftest]
+Output language: --lang en|th|zh flags any paragraph that drifts into another language (an open-weight
+model answering in Chinese when the output should be English). Off unless --lang is given.
+
+Usage: tubsub_check.py FILE... | -   [--glossary FILE] [--lang CODE] [--emoji] [--strict] [--quiet] [--selftest]
 A `.tubsub.toon` in the working directory is loaded on top of the base glossary; a `modes`
 table with an `emoji` row there turns emoji mode on.
 """
@@ -20,11 +24,17 @@ BASE_GLOSSARY = Path(__file__).resolve().parent.parent / "references" / "glossar
 PROJECT_GLOSSARY = ".tubsub.toon"
 
 THAI_CHAR = re.compile(r"[\u0E00-\u0E7F]")
+HAN_CHAR = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+LANG_NAMES = {"en": "English", "th": "Thai", "zh": "Chinese"}
 THAI_PERIOD = re.compile(r"(\S+)\.\s+(?=[\u0E01-\u0E5B])")
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 URL = re.compile(r"https?://\S+")
 EN_WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’-]*")
 TOON_HEADER = re.compile(r"^\s*(\w+)\[(\d+)\]\{([^}]*)\}:\s*$")
+
+RELEASE_ID = r"(?:v\d+(?:\.\d+)*|\d+\.\d+\.\d+|(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{7,40})"
+MODEL_WORD_FOR_VERSION = re.compile(r"(?<!วัย)รุ่น[^\n]{0,30}?(?<![A-Za-z0-9.])" + RELEASE_ID + r"(?![A-Za-z0-9])")
+GLOSS = re.compile(r"\bhere means\b|(?:ในที่นี้|ตรงนี้)\s*(?:หมายถึง|หมายความว่า)", re.IGNORECASE)
 
 THAI_PARAGRAPH_LIMIT = 350
 EN_SENTENCE_LIMIT = 28
@@ -227,10 +237,16 @@ def term_hint(row):
     return use if not user or user == use else "%s (end users: %s)" % (use, user)
 
 
+def version_hits(raw, masked):
+    """รุ่น used for a version or commit. The id is often in backticks, so match the raw line but skip รุ่น inside code."""
+    return [m.group(0) for m in MODEL_WORD_FOR_VERSION.finditer(raw) if masked[m.start():m.start() + 4] == "รุ่น"]
+
+
 def line_findings(line, glossary, emoji):
     """(level, rule, message) for one masked line."""
     found = [("error", "term", "%s -> %s" % (word, term_hint(row))) for row in glossary for word in avoid_hits(line, row)]
     found += [("error", "phrase", "%s: cut it or say it plainly" % phrase) for phrase in forbidden_hits(line)]
+    found += [("warn", "gloss", "%s: a word that needs explaining is the wrong word, write the meaning" % m.group(0)) for m in GLOSS.finditer(line)]
     if any(is_sentence_period(m.group(1)) for m in THAI_PERIOD.finditer(line)):
         found.append(("warn", "period", "Thai period mid-paragraph: let a space end the sentence"))
     if "\u2014" in line:
@@ -254,11 +270,25 @@ def paragraph_findings(para):
     return found
 
 
-def check_text(text, glossary, emoji=False):
+def lang_hits(para, expect):
+    """Messages for a paragraph written in a language other than the expected output language."""
+    found = []
+    if expect != "zh" and len(HAN_CHAR.findall(para)) >= 4:
+        found.append("paragraph in Chinese: the output language is %s, translate it" % LANG_NAMES[expect])
+    if expect != "th" and THAI_CHAR.search(para) and thai_ratio(para) > 0.5:
+        found.append("paragraph in Thai: the output language is %s, translate it" % LANG_NAMES[expect])
+    return found
+
+
+def check_text(text, glossary, emoji=False, expect_lang=None):
     """Return [(line, level, rule, message)] for one document."""
     masked = mask_lines(text)
     found = [(n,) + f for n, line in enumerate(masked, 1) for f in line_findings(line, glossary, emoji)]
+    found += [(n, "error", "term", "%s -> เวอร์ชัน for a version, commit for a hash" % hit)
+              for n, (raw, line) in enumerate(zip(text.splitlines(), masked), 1) for hit in version_hits(raw, line)]
     found += [(n,) + f for n, para in paragraphs(masked) for f in paragraph_findings(para)]
+    if expect_lang:
+        found += [(n, "error", "lang", m) for n, para in paragraphs(masked) for m in lang_hits(para, expect_lang)]
     return sorted(found)
 
 
@@ -289,6 +319,16 @@ def selftest():
         ("ซึ่งระบบ ซึ่งทีม", {"connector"}),
         ("---\ndescription: ตั๋ว\n---\nเปิด ticket", set()),
         ("อัพเดทเวอร์ชันแล้ว", {"term"}),
+        ("รุ่น web-api c3e2c87 อยู่บน staging", {"term"}),
+        ("ใช้รุ่น `c3e2c87` อยู่", {"term"}),
+        ("อัปเดตเป็นรุ่น 2.0.8", {"term"}),
+        ("web-api commit c3e2c87 อยู่บน staging", set()),
+        ("เวอร์ชัน 2.0.8 ขึ้นแล้ว", set()),
+        ("แว่นตาอัจฉริยะทุกรุ่น และมือถือรุ่น 5.5 นิ้ว", set()),
+        ("วัยรุ่นใช้แอป v2 เยอะ", set()),
+        ("ใช้ `รุ่น 2.0.8` เป็นตัวอย่าง", set()),
+        ("\"รุ่น\" here means version.", {"gloss"}),
+        ("รอบ ในที่นี้หมายถึง sprint", {"gloss"}),
         ("เคาะแล้ว (เจ้าของงาน)", {"term"}),
         ("ผู้รับเหมาส่งงานให้เจ้าของงานก่อสร้าง", set()),
     ]
@@ -311,6 +351,20 @@ def selftest():
         if got != expected:
             failed += 1
             print("FAIL emoji %r: expected %s, got %s" % (text[:40], sorted(expected), sorted(got)))
+    lang_cases = [
+        ("\u5bf9 phayanak-ai.asia \u6267\u884c\u7cfb\u7edf\u5316 API \u53d1\u73b0\u5e76\u4ea7\u51fa coverage \u8bb0\u5f55 serves goal #50", "en", {"lang"}),
+        ("Run the api.txt wordlist against the host, read-only.", "en", set()),
+        ("\u0e23\u0e31\u0e19 wordlist api.txt \u0e01\u0e31\u0e1a host \u0e19\u0e35\u0e49 \u0e2d\u0e48\u0e32\u0e19\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27", "en", {"lang"}),
+        ("\u0e23\u0e31\u0e19 wordlist api.txt \u0e01\u0e31\u0e1a host \u0e19\u0e35\u0e49 \u0e2d\u0e48\u0e32\u0e19\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27", "th", set()),
+        ("\u5bf9 phayanak-ai.asia \u6267\u884c\u7cfb\u7edf\u5316 API \u53d1\u73b0", "zh", set()),
+        ("Open a ticket \u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e41\u0e08\u0e49\u0e07 for this.", "en", set()),
+        ("deploy v1.4.2", "en", set()),
+    ]
+    for text, lang, expected in lang_cases:
+        got = {rule for _, _, rule, _ in check_text(text, glossary, expect_lang=lang)}
+        if got != expected:
+            failed += 1
+            print("FAIL lang %s %r: expected %s, got %s" % (lang, text[:30], sorted(expected), sorted(got)))
     for text, expected in cases:
         got = {rule for _, _, rule, _ in check_text(text, glossary)}
         if got != expected:
@@ -327,7 +381,7 @@ def selftest():
     if check_text("เปิดตั๋วไว้แล้ว", list(override.values())):
         failed += 1
         print("FAIL project row replaces base row")
-    total = len(cases) + len(emoji_cases) + 3
+    total = len(cases) + len(emoji_cases) + len(lang_cases) + 3
     print("selftest: %d/%d passed" % (total - failed, total))
     return 1 if failed else 0
 
@@ -336,6 +390,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("paths", nargs="*", help="files to check, or - for stdin")
     parser.add_argument("--glossary", help="extra TOON glossary; its rows replace base rows with the same en")
+    parser.add_argument("--lang", choices=["en", "th", "zh"], help="output language: flag paragraphs that drift into another language")
     parser.add_argument("--emoji", action="store_true", help="emoji mode: allow only the five markers, one at the start of a line")
     parser.add_argument("--strict", action="store_true", help="warnings fail too")
     parser.add_argument("--quiet", action="store_true", help="print nothing, exit code only")
@@ -350,7 +405,7 @@ def main(argv=None):
     errors = warnings = 0
     for name in args.paths:
         text = sys.stdin.read() if name == "-" else Path(name).read_text(encoding="utf-8")
-        for number, level, rule, message in check_text(text, glossary, emoji):
+        for number, level, rule, message in check_text(text, glossary, emoji, args.lang):
             errors += level == "error"
             warnings += level == "warn"
             if not args.quiet:
