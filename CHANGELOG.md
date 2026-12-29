@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (2026-12-29): exact technical words, output language, PM report
+
+- **Exact words:** 11 new terms (134 total) including version, upgrade, tag, image, artifact, dependency, patch, regression, edge case, breaking change, placeholder. Version is `เวอร์ชัน`, never `รุ่น`. The checker flags `รุ่น` next to a version number or commit hash, and a word the text has to explain ("here means", `ในที่นี้หมายถึง`).
+- **Output language:** one language per message, English by default (also for broken or mixed English, and for open-weight models that slip into Chinese). `tubsub_check.py --lang en|th|zh` flags a paragraph that drifts into another language. See `skills/tubsub/SKILL.md` section 0 and `AGENTS.md`.
+- **PM report:** a PM is a third reader. `skills/tubsub/references/pm-report.md` turns a task-level dev update into a compact status report (one line per deliverable with a state, counts that reconcile, no deploy or test detail), and `pm_report.py` flags a task count that does not match its bullets.
+
 ## 0.2.0 (2026-12-23): wording council and emoji mode
 
 - **Council:** some text leaves the team, such as a customer notice, a release note, a manual chapter, a published translation or a glossary decision. For it, five readers review the draft: a Thai dev, an end user, a skimmer, a newcomer and a fact keeper. They review each other blind and the agent applies the edits. Claude Code gets a `wording-advisor` agent for each reader. See `skills/tubsub/references/council.md`.
